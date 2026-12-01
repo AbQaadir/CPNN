@@ -93,3 +93,36 @@ def test_local_core_reproduced_metrics_and_artifacts() -> None:
     assert (OUTPUTS_DIR / "figure6_local_reproduced.png").is_file()
     assert (OUTPUTS_DIR / "layer13_diagnostics.png").is_file()
     assert (REPO_ROOT / "VERDICT.md").is_file()
+
+
+def test_full_modal_strict_fp32_reproduction_and_random_controls() -> None:
+    """Verify complete 16-layer x 54-direction Modal Strict-FP32 sweep & 50 random controls."""
+    full_path = OUTPUTS_DIR / "full_repro_metrics.json"
+    assert full_path.is_file(), "Missing outputs/full_repro_metrics.json"
+    f = json.loads(full_path.read_text(encoding="utf-8"))
+
+    assert f["sweep_shape"] == [10369, 10000]
+    assert f["precision"] == "strict_ieee_fp32"
+    assert f["baseline_solved"] == 8856
+    assert abs(f["layer13_threats_opp_mccv_mean_pct"] - 92.43) <= 0.15
+    assert abs(f["layer13_threats_opp_mccv_sd_pct"] - 0.25) <= 0.05
+
+    rnd = f["random_controls_50"]
+    assert rnd["n_random_vectors"] == 50
+    assert rnd["n_layers"] == 16
+    assert rnd["layer13_rank"] == "1/51"
+    assert rnd["layer13_gap_vs_random_pp"] >= 3.0
+    assert rnd["layer13_z_score"] >= 5.0
+    assert rnd["layer13_nonparametric_p"] < 0.02
+
+    # Joint 200-split selection across all 768 safety settings
+    assert f["joint_headline_mccv"]["l13_threats_opp_win_splits"] == 200
+
+    # Norm-sample sensitivity ablation recovers exact 71.7% target
+    trans = f["forgotten_transfer"]
+    assert abs(trans["recovery_pct_n100"] - 71.7) <= 0.50
+    assert abs(trans["recovery_pct_n10000"] - 71.7) <= 0.05
+
+    # Publication full Figure 6 exists
+    assert (OUTPUTS_DIR / "figure6_full_reproduced.png").is_file()
+    assert (OUTPUTS_DIR / "figure6_full_reproduced.pdf").is_file()

@@ -15,9 +15,10 @@ Reproduce the NeurIPS 2026 × ML Intern Repro Hackathon claim for **"The Algorit
 - Run test suite: `uv run pytest -v`
 
 ## Repository Layout
-- `src/cpnn/` — Core reproduction library (`assets.py`, `board_cache.py`, `ccrl_sampler.py`, `stockfish_audit.py`, `steering.py`, `stats.py`, `plotting.py`).
+- `src/cpnn/` — Core reproduction library (`assets.py`, `board_cache.py`, `ccrl_sampler.py`, `fast_gpu.py`, `stockfish_audit.py`, `steering.py`, `stats.py`, `plotting.py`).
+- `modal_app.py` — Self-contained Modal 1.7 Strict-FP32 orchestrator (35 balanced shards across `8 × L40S`).
 - `scripts/` — CLI drivers (`01_audit_data.py`, `02_reproduce_local_core.py`, `03_steering_worker.py`, `04_evaluate_and_plot.py`).
-- `tests/` — Automated verification & parity tests (`test_reproduction_core.py`).
+- `tests/` — Automated verification & parity tests (`test_reproduction_core.py`, `test_fast_gpu_parity.py`).
 - `reproduce.sh` — Single-script deterministic entry point.
 - `VERDICT.md` — Explicit reproducibility verdict (`VERIFIED` / `FALSIFIED` / `INCONCLUSIVE`), verification matrix, and audit proofs.
 - `logs/`, `outputs/` — Execution logs, checksums, metrics JSON/CSV, and reproduced Figure 6 plots.

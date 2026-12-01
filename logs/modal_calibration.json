@@ -1,0 +1,39 @@
+{
+  "gpu_name": "NVIDIA L40S",
+  "strict_fp32_allow_tf32": false,
+  "deterministic_algorithms": true,
+  "batch_size": 2048,
+  "parity_200p_eager_base_exact": true,
+  "parity_200p_eager_steer_exact": true,
+  "baseline_10k_solved": 8856,
+  "baseline_10k_pct": 88.56,
+  "baseline_10k_matches_local_cpu_8856": true,
+  "baseline_10k_sec": 12.02,
+  "deterministic_backward_32b_16L_finite": true,
+  "deterministic_backward_32b_sec": 0.09,
+  "est_all64_gradients_sec": 117.3,
+  "eager_pack12_sec": {
+    "input": 100.792,
+    "7": 60.393,
+    "13": 11.429
+  },
+  "compile_pack12_sec": {},
+  "compile_warmup_sec": {},
+  "compile_exact_match_vs_eager": {
+    "input": false
+  },
+  "eager_projection": {
+    "slope_sec_per_block_pack12": 6.311,
+    "intercept_sec_pack12": 9.1536,
+    "projected_sweep_gpu_hours": 13.662,
+    "projected_sweep_wall_min_8gpus": 102.5,
+    "projected_sweep_usd": 29.68,
+    "projected_gradients_usd": 0.07,
+    "projected_total_usd": 29.9
+  },
+  "compile_projection": null,
+  "recommended_use_compile": false,
+  "projected_total_usd": 29.9,
+  "calibration_elapsed_sec": 217.43,
+  "calibration_est_usd": 0.1312
+}
