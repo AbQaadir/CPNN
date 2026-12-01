@@ -1,0 +1,46 @@
+# macOS
+.DS_Store
+
+# Secrets & local cloud credentials (never commit!)
+.env
+.env.*
+.modal.toml
+
+# Python
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+
+# Heavy raw datasets, checkpoints, and compiled engines (re-downloaded via src/cpnn/assets.py)
+data/*
+!data/.gitkeep
+*.onnx
+*.pb
+*.pb.gz
+*.tar.bz2
+*.tar.gz
+
+# Smoke-run clutter (keep full authoritative logs/ and outputs/ tracked)
+logs/smoke/
+logs/smoke_*.log
+outputs/*_smoke.json
+outputs/steering_smoke/
+
+# Large binary steering caches & Modal shards (keep compact metrics JSON, plots & logs tracked!)
+outputs/steering/conditions/
+outputs/steering/conditions_smoke/
+outputs/steering/*.pkl
+outputs/steering/*.pkl.gz
+outputs/steering/*.lock
+outputs/steering_modal/shards/
+outputs/steering_modal/*.pkl
+outputs/steering_modal/*.pkl.gz
+outputs/steering_modal/*.lock

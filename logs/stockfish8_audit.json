@@ -1,0 +1,12 @@
+{
+  "n_positions_audited": 200,
+  "total_legal_moves_checked": 5553,
+  "total_concept_move_pairs_checked": 521982,
+  "missing_move_keys": 0,
+  "max_abs_diff_all_concepts_cp": 3.552713678800501e-15,
+  "max_abs_diff_safety_concepts_cp": 1.7763568394002505e-15,
+  "mean_abs_diff_safety_concepts_cp": 1.8593686528028013e-18,
+  "passed_1e4_tolerance": true,
+  "elapsed_seconds": 5.85,
+  "stockfish_binary": "data/stockfish-8-mac/src/stockfish"
+}

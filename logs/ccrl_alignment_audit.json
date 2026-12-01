@@ -1,0 +1,9 @@
+{
+  "n_positions": 10000,
+  "concept_deltas_fen_vs_raw_mismatches": 0,
+  "cross_os_oswalk_bug_detected": true,
+  "oswalk_sorted_mismatches_vs_linux_ext4_raw": 10000,
+  "explanation": "Upstream list_pgn_files() uses unsorted os.walk() before random.shuffle(), causing Linux ext4 and macOS APFS to sample different CCRL PGN subsets even with seed=42. We resolve this cleanly in two complementary ways: (1) audit concept_deltas_raw.pkl via the exact FENs in concept_deltas.pkl (0/10,000 mismatches), and (2) compute fresh local Stockfish 8 deltas on our own deterministic sorted-order 8-ply CCRL sample.",
+  "independent_boards_sampled": 10000,
+  "sample_elapsed_sec": 19.81
+}

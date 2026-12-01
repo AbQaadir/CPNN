@@ -1,0 +1,168 @@
+W1201 12:04:56.816000 29949 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+<REPO_ROOT>/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:381.)
+  x = x[pos_axes_slices]
+=== Running Phase 2B/3 Local Core Reproduction (mode=full, device=cpu) ===
+Using device: cpu
+Loaded lc0-original.onnx on cpu in 0.4s
+Pre-parsing 10000 general puzzles into PuzzleBoardCache...
+Built PuzzleBoardCache (10000 puzzles) in 8.7s
+
+=== [1/5] Bit-for-Bit BoardCache Parity Gate ===
+{
+  "n_puzzles": 100,
+  "unsteered_pv_fm_exact_match": true,
+  "steered_pv_fm_exact_match": true,
+  "max_entropy_abs_diff": 0.0,
+  "naive_base_sec": 1.63,
+  "cached_base_sec": 1.55,
+  "naive_steer_sec": 1.55,
+  "cached_steer_sec": 1.43,
+  "speedup_factor": 1.07
+}
+
+=== [2/5] Unsteered Baseline (10000 puzzles) ===
+
+step0: 100%|██████████| 40/40 [01:09<00:00,  1.27s/it]
+
+  Unsteered baseline PV solve rate: 88.56% (8856/10000) in 146.7s
+
+=== [3/5] Recomputing Layer 13 threats_opponent_ph Gradient & Mean Norm from Raw CCRL ===
+  [cached] Stockfish 8 binary: data/stockfish-8-mac/src/stockfish
+Computing fresh Stockfish 8 safety deltas on 10000 positions (10 workers)...
+
+W1201 12:07:42.805000 30857 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+W1201 12:07:42.805000 30854 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+W1201 12:07:42.805000 30853 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+W1201 12:07:42.805000 30861 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+W1201 12:07:42.805000 30860 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+W1201 12:07:42.805000 30852 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+W1201 12:07:42.805000 30855 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+W1201 12:07:42.805000 30856 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+W1201 12:07:42.805000 30858 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+100%|██████████| 10000/10000 [00:28<00:00, 346.28it/s]
+Saved 10000 fresh Stockfish 8 safety deltas -> data/fresh_sf8_safety_deltas_10k.pkl in 30.0s
+
+grad threats_opponent_ph L13: 100%|██████████| 313/313 [01:24<00:00,  3.73it/s]
+{
+  "concept": "threats_opponent_ph",
+  "layer": "13",
+  "recomputed_vector_l2_norm": 0.00045974511886015534,
+  "recomputed_layer_mean_norm": 3.4457585215568542,
+  "elapsed_sec": 86.59,
+  "posthoc_audit_cosine_vs_author_ref": 0.997235,
+  "posthoc_audit_norm_rel_err_vs_author_ref": 0.027748
+}
+
+=== [4/5] Separate Forgotten Transfer Evaluation (8,595 Clean Puzzles, α = -0.5) ===
+
+<REPO_ROOT>/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:381.)
+  x = x[pos_axes_slices]
+
+step0: 100%|██████████| 34/34 [00:59<00:00,  1.55s/it]
+
+step0: 100%|██████████| 34/34 [01:00<00:00,  1.55s/it]
+
+<REPO_ROOT>/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:381.)
+  x = x[pos_axes_slices]
+{
+  "n_heldout_puzzles": 8595,
+  "n_unsteered_solved": 0,
+  "n_unsteered_forgotten": 8595,
+  "n_recovered": 6136,
+  "recovery_rate_pct": 71.3903,
+  "recovery_rate_after_bonus_fen_dedup_pct": 71.3903,
+  "paper_target_pct": 71.7,
+  "elapsed_sec": 202.7
+}
+
+=== [5/5] Layer 13 threats_opponent_ph 12-Strength Sweep (10000 puzzles) ===
+  L13 α=-1.50 -> 90.75% (9075/10000) [149.3s]
+  L13 α=-1.25 -> 91.44% (9144/10000) [150.2s]
+  L13 α=-1.00 -> 92.04% (9204/10000) [151.2s]
+  L13 α=-0.75 -> 92.37% (9237/10000) [152.4s]
+  L13 α=-0.50 -> 92.44% (9244/10000) [151.3s]
+  L13 α=-0.25 -> 91.88% (9188/10000) [150.7s]
+  L13 α=+0.25 -> 83.62% (8362/10000) [140.1s]
+  L13 α=+0.50 -> 63.59% (6359/10000) [124.6s]
+  L13 α=+0.75 -> 38.11% (3811/10000) [105.7s]
+  L13 α=+1.00 -> 44.78% (4478/10000) [110.0s]
+  L13 α=+1.25 -> 53.50% (5350/10000) [115.7s]
+  L13 α=+1.50 -> 58.28% (5828/10000) [119.5s]
+
+Layer 13 MCCV & Fixed α=-0.5 Summary:
+{
+  "strength_rates_pct": {
+    "-1.5": 90.75,
+    "-1.25": 91.44,
+    "-1.0": 92.04,
+    "-0.75": 92.37,
+    "-0.5": 92.44,
+    "-0.25": 91.88,
+    "0.25": 83.62,
+    "0.5": 63.59,
+    "0.75": 38.11,
+    "1.0": 44.78,
+    "1.25": 53.5,
+    "1.5": 58.28
+  },
+  "mccv_200_seed0_mean_pct": 92.39,
+  "mccv_200_seed0_sd_pct": 0.2465,
+  "most_selected_strength": -0.5,
+  "paper_target_mccv": "92.43 +/- 0.25%",
+  "multi_seed_robustness": [
+    {
+      "seed": 0,
+      "heldout_mean_pct": 92.39,
+      "heldout_sd_pct": 0.2465,
+      "most_selected_strength": -0.5
+    },
+    {
+      "seed": 1,
+      "heldout_mean_pct": 92.4115,
+      "heldout_sd_pct": 0.2588,
+      "most_selected_strength": -0.5
+    },
+    {
+      "seed": 2,
+      "heldout_mean_pct": 92.4039,
+      "heldout_sd_pct": 0.2425,
+      "most_selected_strength": -0.5
+    },
+    {
+      "seed": 3,
+      "heldout_mean_pct": 92.407,
+      "heldout_sd_pct": 0.2662,
+      "most_selected_strength": -0.5
+    },
+    {
+      "seed": 4,
+      "heldout_mean_pct": 92.3897,
+      "heldout_sd_pct": 0.282,
+      "most_selected_strength": -0.5
+    }
+  ],
+  "fixed_alpha_minus05_all_pct": 92.44,
+  "fixed_alpha_minus05_gained": 515,
+  "fixed_alpha_minus05_regressed": 127,
+  "sweep_elapsed_sec": 1620.98,
+  "fixed_general_forgotten_recovery_pct": 61.9154,
+  "fixed_general_never_solved_recovery_pct": 34.1007,
+  "posthoc_audit_agreement_vs_author_sweep_pct": {
+    "('threats_opponent_ph', '13', -0.25)": 99.89,
+    "('threats_opponent_ph', '13', -0.5)": 99.9,
+    "('threats_opponent_ph', '13', -0.75)": 99.82,
+    "('threats_opponent_ph', '13', -1.0)": 99.82,
+    "('threats_opponent_ph', '13', -1.25)": 99.61,
+    "('threats_opponent_ph', '13', -1.5)": 99.7,
+    "('threats_opponent_ph', '13', 0.25)": 99.7,
+    "('threats_opponent_ph', '13', 0.5)": 98.12,
+    "('threats_opponent_ph', '13', 0.75)": 98.47,
+    "('threats_opponent_ph', '13', 1.0)": 98.48,
+    "('threats_opponent_ph', '13', 1.25)": 98.42,
+    "('threats_opponent_ph', '13', 1.5)": 98.77,
+    "('baseline', 'none', 0.0)": 100.0
+  }
+}
+
+Saved metrics -> outputs/local_core_metrics.json

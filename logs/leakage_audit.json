@@ -1,0 +1,22 @@
+{
+  "n_general": 10000,
+  "n_forgotten_raw": 8648,
+  "n_puzzle_id_overlap": 53,
+  "n_heldout_clean": 8595,
+  "n_missing_pgn_histories": 0,
+  "matches_paper_53_and_8595": true,
+  "sample_overlap_ids": [
+    "0BfvT",
+    "0HSFC",
+    "0xDgI",
+    "12MAY",
+    "1MTBd",
+    "1SJ7Q",
+    "1rmae",
+    "2V4SF",
+    "2aKRC",
+    "2dtGc"
+  ],
+  "bonus_fen_overlap_after_id_exclusion": 0,
+  "bonus_fen_overlap_ids": []
+}

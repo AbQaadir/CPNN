@@ -1,0 +1,74 @@
+{
+  "lc0-original.onnx": {
+    "rel_path": "data/lc0-original.onnx",
+    "url": "https://ndownloader.figshare.com/files/71086722",
+    "role": "model",
+    "size_bytes": 378669553,
+    "size_mb": 378.67,
+    "sha256": "acedf20645a10d648a78244c78c52dbc88df523cdaa309177d72112c9e099c90"
+  },
+  "puzzles.csv": {
+    "rel_path": "data/puzzles.csv",
+    "url": "https://ndownloader.figshare.com/files/71086671",
+    "role": "dataset",
+    "size_bytes": 4705735,
+    "size_mb": 4.71,
+    "sha256": "099d54e681a07b9e82b4462aaf5436a6e833edc6f56b92ea7c2d2413f7efbe48"
+  },
+  "forgotten_puzzles_without_corruptions.pkl": {
+    "rel_path": "data/forgotten_puzzles_without_corruptions.pkl",
+    "url": "https://ndownloader.figshare.com/files/71086668",
+    "role": "dataset",
+    "size_bytes": 5444152,
+    "size_mb": 5.44,
+    "sha256": "d67c49ba83a1bb37b24166a3ada52a80e36b39bf40adf1bba79d7f93165fa797"
+  },
+  "puzzle_histories.csv": {
+    "rel_path": "data/puzzle_histories.csv",
+    "url": "https://ndownloader.figshare.com/files/71086686",
+    "role": "dataset",
+    "size_bytes": 15582473,
+    "size_mb": 15.58,
+    "sha256": "02a1bc718422884043eae6703e23b0069c47b10b816b7a784e5e5da37a240af8"
+  },
+  "puzzle_results.csv": {
+    "rel_path": "data/puzzle_results.csv",
+    "url": "https://ndownloader.figshare.com/files/71086674",
+    "role": "dataset",
+    "size_bytes": 6652217,
+    "size_mb": 6.65,
+    "sha256": "df0cce5a5750b1e55b2be88803ba53778d7a7951b06f449a160fae8c6923fac3"
+  },
+  "concept_deltas.pkl": {
+    "rel_path": "data/concept_deltas.pkl",
+    "url": "https://ndownloader.figshare.com/files/71086710",
+    "role": "concept_deltas",
+    "size_bytes": 167143266,
+    "size_mb": 167.14,
+    "sha256": "202c83b60d1c9abdb9e9f24e01f29b4d3e597bade885f62c3bae3bf28d6de0bb"
+  },
+  "concept_deltas_raw.pkl": {
+    "rel_path": "data/concept_deltas_raw.pkl",
+    "url": "https://ndownloader.figshare.com/files/71086719",
+    "role": "concept_deltas",
+    "size_bytes": 296583799,
+    "size_mb": 296.58,
+    "sha256": "af73d8b99c4c34001b3bf915b7ba00d8006fb8daae843a184551b011ef62c9c8"
+  },
+  "ccrl-pgn.tar.bz2": {
+    "rel_path": "data/ccrl-pgn.tar.bz2",
+    "url": "https://storage.lczero.org/files/ccrl-pgn.tar.bz2",
+    "role": "ccrl",
+    "size_bytes": 564931214,
+    "size_mb": 564.93,
+    "sha256": "5f4d7ec86a99ba56fd3e46b1eb35f3ae109890bc77fecc3e605a6174ea717e76"
+  },
+  "steering.tar.gz": {
+    "rel_path": "data/author_ref/steering.tar.gz",
+    "url": "https://ndownloader.figshare.com/files/71086692",
+    "role": "author_ref_audit_only",
+    "size_bytes": 49601222,
+    "size_mb": 49.6,
+    "sha256": "122027d58186f124f6444dc7fc9e9fe8b5375cf2da01fd9ded0dcf9c87874421"
+  }
+}

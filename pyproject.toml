@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cpnn"
+version = "0.2.0"
+description = "Lean local-first reproduction of Layer 13 concept steering (Figure 6) in 'The Algorithm Is Not the Behavior' (NeurIPS 2026 Oral, arXiv:2508.21380v5)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "torch>=2.2.0",
+  "numpy>=1.26.0",
+  "pandas==2.3.3",
+  "scipy>=1.12.0",
+  "matplotlib>=3.8.0",
+  "onnx>=1.16.0",
+  "zarr==2.*",
+  "skia-python==87.7",
+  "requests>=2.31.0",
+  "tqdm>=4.66.0",
+  "filelock>=3.13.0",
+  "leela-interp @ git+https://github.com/HumanCompatibleAI/leela-interp.git@da19a5905375570995dace848c94c794bef70347",
+  "modal>=1.7.0",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cpnn"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]

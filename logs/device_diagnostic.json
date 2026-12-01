@@ -1,0 +1,10 @@
+{
+  "torch_version": "2.15.0",
+  "cuda_available": false,
+  "mps_available": true,
+  "selected_local_device": "cpu",
+  "cpu_policy_finite": true,
+  "cpu_wdl_finite": true,
+  "mps_policy_has_nan": false,
+  "mps_wdl_has_nan": false
+}

@@ -1,0 +1,116 @@
+{
+  "mode": "full",
+  "device": "cpu",
+  "n_general_puzzles": 10000,
+  "board_cache_build_sec": 8.67,
+  "board_cache_parity": {
+    "n_puzzles": 100,
+    "unsteered_pv_fm_exact_match": true,
+    "steered_pv_fm_exact_match": true,
+    "max_entropy_abs_diff": 0.0,
+    "naive_base_sec": 1.63,
+    "cached_base_sec": 1.55,
+    "naive_steer_sec": 1.55,
+    "cached_steer_sec": 1.43,
+    "speedup_factor": 1.07
+  },
+  "baseline": {
+    "solve_rate_pct": 88.56,
+    "n_solved": 8856,
+    "n_total": 10000,
+    "elapsed_sec": 146.72,
+    "paper_target_pct": 88.6
+  },
+  "gradient_recomputation": {
+    "concept": "threats_opponent_ph",
+    "layer": "13",
+    "recomputed_vector_l2_norm": 0.00045974511886015534,
+    "recomputed_layer_mean_norm": 3.4457585215568542,
+    "elapsed_sec": 86.59,
+    "posthoc_audit_cosine_vs_author_ref": 0.997235,
+    "posthoc_audit_norm_rel_err_vs_author_ref": 0.027748
+  },
+  "forgotten_transfer": {
+    "n_heldout_puzzles": 8595,
+    "n_unsteered_solved": 0,
+    "n_unsteered_forgotten": 8595,
+    "n_recovered": 6136,
+    "recovery_rate_pct": 71.3903,
+    "recovery_rate_after_bonus_fen_dedup_pct": 71.3903,
+    "paper_target_pct": 71.7,
+    "elapsed_sec": 202.7
+  },
+  "layer13_sweep": {
+    "strength_rates_pct": {
+      "-1.5": 90.75,
+      "-1.25": 91.44,
+      "-1.0": 92.04,
+      "-0.75": 92.37,
+      "-0.5": 92.44,
+      "-0.25": 91.88,
+      "0.25": 83.62,
+      "0.5": 63.59,
+      "0.75": 38.11,
+      "1.0": 44.78,
+      "1.25": 53.5,
+      "1.5": 58.28
+    },
+    "mccv_200_seed0_mean_pct": 92.39,
+    "mccv_200_seed0_sd_pct": 0.2465,
+    "most_selected_strength": -0.5,
+    "paper_target_mccv": "92.43 +/- 0.25%",
+    "multi_seed_robustness": [
+      {
+        "seed": 0,
+        "heldout_mean_pct": 92.39,
+        "heldout_sd_pct": 0.2465,
+        "most_selected_strength": -0.5
+      },
+      {
+        "seed": 1,
+        "heldout_mean_pct": 92.4115,
+        "heldout_sd_pct": 0.2588,
+        "most_selected_strength": -0.5
+      },
+      {
+        "seed": 2,
+        "heldout_mean_pct": 92.4039,
+        "heldout_sd_pct": 0.2425,
+        "most_selected_strength": -0.5
+      },
+      {
+        "seed": 3,
+        "heldout_mean_pct": 92.407,
+        "heldout_sd_pct": 0.2662,
+        "most_selected_strength": -0.5
+      },
+      {
+        "seed": 4,
+        "heldout_mean_pct": 92.3897,
+        "heldout_sd_pct": 0.282,
+        "most_selected_strength": -0.5
+      }
+    ],
+    "fixed_alpha_minus05_all_pct": 92.44,
+    "fixed_alpha_minus05_gained": 515,
+    "fixed_alpha_minus05_regressed": 127,
+    "sweep_elapsed_sec": 1620.98,
+    "fixed_general_forgotten_recovery_pct": 61.9154,
+    "fixed_general_never_solved_recovery_pct": 34.1007,
+    "posthoc_audit_agreement_vs_author_sweep_pct": {
+      "('threats_opponent_ph', '13', -0.25)": 99.89,
+      "('threats_opponent_ph', '13', -0.5)": 99.9,
+      "('threats_opponent_ph', '13', -0.75)": 99.82,
+      "('threats_opponent_ph', '13', -1.0)": 99.82,
+      "('threats_opponent_ph', '13', -1.25)": 99.61,
+      "('threats_opponent_ph', '13', -1.5)": 99.7,
+      "('threats_opponent_ph', '13', 0.25)": 99.7,
+      "('threats_opponent_ph', '13', 0.5)": 98.12,
+      "('threats_opponent_ph', '13', 0.75)": 98.47,
+      "('threats_opponent_ph', '13', 1.0)": 98.48,
+      "('threats_opponent_ph', '13', 1.25)": 98.42,
+      "('threats_opponent_ph', '13', 1.5)": 98.77,
+      "('baseline', 'none', 0.0)": 100.0
+    }
+  }
+}
