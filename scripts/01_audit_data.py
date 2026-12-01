@@ -15,7 +15,6 @@ import argparse
 import json
 import pickle
 import time
-from pathlib import Path
 
 import chess
 import pandas as pd

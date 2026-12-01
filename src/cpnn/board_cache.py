@@ -9,7 +9,7 @@ while remaining 100% bit-for-bit identical (verified by automated parity tests).
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import List, Optional, Tuple
+from typing import List, Optional
 
 import pandas as pd
 from leela_interp import Lc0sight, LeelaBoard

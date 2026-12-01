@@ -247,7 +247,7 @@ def audit_concept_deltas_against_stockfish8(
         ref_pos = concept_deltas_raw[idx]
         rec_pos = recomputed[idx]
         if set(ref_pos.keys()) != set(rec_pos.keys()):
-            missing_moves += abs(len(ref_pos) - len(rec_pos))
+            missing_moves += len(set(ref_pos.keys()) ^ set(rec_pos.keys()))
         for uci, rec_concepts in rec_pos.items():
             if uci not in ref_pos:
                 continue

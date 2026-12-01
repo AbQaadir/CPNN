@@ -22,7 +22,6 @@ from typing import List
 
 import filelock
 import pandas as pd
-import torch
 from leela_interp import Lc0sight
 
 from cpnn.assets import REPO_ROOT

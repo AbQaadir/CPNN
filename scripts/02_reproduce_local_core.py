@@ -19,7 +19,6 @@ import argparse
 import json
 import pickle
 import time
-from pathlib import Path
 from typing import Dict
 
 import numpy as np
@@ -71,8 +70,6 @@ def run_parity_gate(model: Lc0sight, general_df: pd.DataFrame, cache: PuzzleBoar
     cached_base = evaluate_steered_cached(model, cache_sub, None, None, 0.0)
     t_cached_base = time.time() - t0
 
-    rng = np.random.RandomState(123)
-    test_vec = torch.from_numpy((rng.randn(768) / np.linalg.norm(rng.randn(768))).astype(np.float32))
     # Deterministic unit vector
     v_raw = np.random.RandomState(123).randn(768).astype(np.float32)
     test_vec = torch.from_numpy(v_raw / np.linalg.norm(v_raw))

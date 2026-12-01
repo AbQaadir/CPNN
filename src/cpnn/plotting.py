@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import pickle
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, Optional, Tuple
 
 import matplotlib
 matplotlib.use("Agg")
@@ -17,7 +17,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from cpnn.stats import BASELINE, RANDOM_PREFIX, heldout_mccv, summarize_random_baseline_ci
+from cpnn.stats import BASELINE, heldout_mccv, summarize_random_baseline_ci
 from cpnn.steering import INPUT_TAG
 
 CONCEPT_ORDER = [

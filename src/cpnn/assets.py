@@ -111,10 +111,17 @@ def sha256_file(path: Path, chunk_size: int = 1024 * 1024) -> str:
     return h.hexdigest()
 
 
-def download_file(url: str, dest: Path, desc: str) -> Path:
+def _display_path(path: Path, base_dir: Path) -> str:
+    try:
+        return str(path.resolve().relative_to(base_dir.resolve()))
+    except ValueError:
+        return str(path)
+
+
+def download_file(url: str, dest: Path, desc: str, base_dir: Path = REPO_ROOT) -> Path:
     dest.parent.mkdir(parents=True, exist_ok=True)
     if dest.exists() and dest.stat().st_size > 0:
-        print(f"  [cached] {dest.relative_to(REPO_ROOT)} ({dest.stat().st_size / 1e6:.1f} MB)")
+        print(f"  [cached] {_display_path(dest, base_dir)} ({dest.stat().st_size / 1e6:.1f} MB)")
         return dest
 
     tmp = dest.with_suffix(dest.suffix + ".part")
@@ -138,15 +145,15 @@ def download_file(url: str, dest: Path, desc: str) -> Path:
     return dest
 
 
-def extract_ccrl_archive(archive_path: Path, dest_dir: Path) -> Path:
+def extract_ccrl_archive(archive_path: Path, dest_dir: Path, base_dir: Path = REPO_ROOT) -> Path:
     """Extract ccrl-pgn.tar.bz2 into data/ (creating data/cclr/train/...)."""
     cclr_train = dest_dir / "cclr" / "train"
     if cclr_train.is_dir() and any(cclr_train.rglob("*.pgn")):
         n_pgns = sum(1 for _ in cclr_train.rglob("*.pgn"))
-        print(f"  [cached] {cclr_train.relative_to(REPO_ROOT)} ({n_pgns} PGN files)")
+        print(f"  [cached] {_display_path(cclr_train, base_dir)} ({n_pgns} PGN files)")
         return cclr_train
 
-    print(f"  [extract] {archive_path.relative_to(REPO_ROOT)} -> {dest_dir.relative_to(REPO_ROOT)}/ ...")
+    print(f"  [extract] {_display_path(archive_path, base_dir)} -> {_display_path(dest_dir, base_dir)}/ ...")
     t0 = time.time()
     with tarfile.open(archive_path, "r:bz2") as tf:
         tf.extractall(path=dest_dir, filter="data")
@@ -155,14 +162,14 @@ def extract_ccrl_archive(archive_path: Path, dest_dir: Path) -> Path:
     return cclr_train
 
 
-def extract_author_ref_steering(archive_path: Path, ref_dir: Path) -> Path:
+def extract_author_ref_steering(archive_path: Path, ref_dir: Path, base_dir: Path = REPO_ROOT) -> Path:
     """Extract Figshare steering.tar.gz strictly into data/author_ref/ for audit diffs."""
     steering_dir = ref_dir / "steering"
     if (steering_dir / "gradient_vectors.pkl").exists() and (steering_dir / "layer_mean_norms.pkl").exists():
-        print(f"  [cached] {steering_dir.relative_to(REPO_ROOT)} (author audit reference)")
+        print(f"  [cached] {_display_path(steering_dir, base_dir)} (author audit reference)")
         return steering_dir
 
-    print(f"  [extract] {archive_path.relative_to(REPO_ROOT)} -> {ref_dir.relative_to(REPO_ROOT)}/ ...")
+    print(f"  [extract] {_display_path(archive_path, base_dir)} -> {_display_path(ref_dir, base_dir)}/ ...")
     with tarfile.open(archive_path, "r:gz") as tf:
         tf.extractall(path=ref_dir, filter="data")
     return steering_dir
@@ -171,19 +178,23 @@ def extract_author_ref_steering(archive_path: Path, ref_dir: Path) -> Path:
 def ensure_all_assets(
     roles: Iterable[str] | None = None,
     extract_archives: bool = True,
+    base_dir: Path = REPO_ROOT,
 ) -> dict[str, dict]:
     """Download required assets, extract archives, and write logs/asset_checksums.json."""
-    LOGS_DIR.mkdir(parents=True, exist_ok=True)
+    base_dir = Path(base_dir).resolve()
+    data_dir = base_dir / "data"
+    logs_dir = base_dir / "logs"
+    logs_dir.mkdir(parents=True, exist_ok=True)
     selected = [a for a in REQUIRED_ASSETS if roles is None or a.role in roles]
 
     manifest: dict[str, dict] = {}
-    checksum_path = LOGS_DIR / "asset_checksums.json"
+    checksum_path = logs_dir / "asset_checksums.json"
     if checksum_path.exists():
         manifest = json.loads(checksum_path.read_text(encoding="utf-8"))
 
     for spec in selected:
-        dest = REPO_ROOT / spec.rel_dest
-        download_file(spec.url, dest, desc=spec.name)
+        dest = base_dir / spec.rel_dest
+        download_file(spec.url, dest, desc=spec.name, base_dir=base_dir)
         size_bytes = dest.stat().st_size
         existing = manifest.get(spec.name)
         if existing and existing.get("size_bytes") == size_bytes and existing.get("sha256"):
@@ -201,12 +212,12 @@ def ensure_all_assets(
         checksum_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
     if extract_archives:
-        ccrl_tar = REPO_ROOT / "data/ccrl-pgn.tar.bz2"
+        ccrl_tar = data_dir / "ccrl-pgn.tar.bz2"
         if ccrl_tar.exists():
-            extract_ccrl_archive(ccrl_tar, DATA_DIR)
-        ref_tar = REPO_ROOT / "data/author_ref/steering.tar.gz"
+            extract_ccrl_archive(ccrl_tar, data_dir, base_dir=base_dir)
+        ref_tar = data_dir / "author_ref" / "steering.tar.gz"
         if ref_tar.exists():
-            extract_author_ref_steering(ref_tar, DATA_DIR / "author_ref")
+            extract_author_ref_steering(ref_tar, data_dir / "author_ref", base_dir=base_dir)
 
     return manifest
 

@@ -9,16 +9,14 @@ VERDICT.md with complete side-by-side comparison tables and audit proofs.
 from __future__ import annotations
 
 import json
-import pickle
 from pathlib import Path
 from typing import Any, Dict
 
-import numpy as np
 import pandas as pd
 
 from cpnn.assets import REPO_ROOT
 from cpnn.plotting import plot_figure6, plot_layer13_diagnostic
-from cpnn.stats import BASELINE, heldout_mccv
+from cpnn.stats import heldout_mccv
 
 DATA_DIR = REPO_ROOT / "data"
 OUTPUTS_DIR = REPO_ROOT / "outputs"
