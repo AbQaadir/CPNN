@@ -3,7 +3,8 @@
 Zero-shortcut, **100% Strict IEEE FP32** reproduction of **Layer 13 concept steering & matched random-direction controls in Leela Chess Zero** from *"The Algorithm Is Not the Behavior: Learned Priors Override Look-Ahead in a Chess-Playing Neural Network"* (Sandmann et al., NeurIPS 2026 Oral, [`arXiv:2508.21380v5`](https://arxiv.org/abs/2508.21380)) for the **NeurIPS 2026 × ML Intern Repro Hackathon**.
 
 **Verdict:** `VERIFIED (100% Full Paper Claims + 50 Matched Random Controls)` · Full audit proofs & Modal receipt in [`VERDICT.md`](VERDICT.md)  
-**Interactive 10-Scene Film & Playable Space:** [`https://huggingface.co/spaces/Qaadir/CPNN`](https://huggingface.co/spaces/Qaadir/CPNN) · **Agent Trace:** [`trace/agent_workflow_trace.md`](trace/agent_workflow_trace.md)
+**Interactive 10-Scene Film & Playable Space:** [`https://huggingface.co/spaces/Qaadir/CPNN`](https://huggingface.co/spaces/Qaadir/CPNN)  
+**Complete Zero-Pickle Modal Artifacts Dataset (`103.69M` evals, `64` + `50` FP32 vectors, norms, transfer & SF8 deltas):** [`https://huggingface.co/datasets/Qaadir/CPNN-repro-artifacts`](https://huggingface.co/datasets/Qaadir/CPNN-repro-artifacts) · **Agent Trace:** [`trace/agent_workflow_trace.md`](trace/agent_workflow_trace.md)
 
 ## Results (`10,368` Conditions · Strict IEEE FP32 on `8 × NVIDIA L40S`)
 
@@ -40,7 +41,7 @@ uv run python scripts/04_evaluate_and_plot.py && uv run pytest -v
 ## Key Findings & Project Layout
 
 - **Zero shortcuts & Strict FP32:** Compiled Stockfish 8 locally (`3.55e-15 cp` audit over `521,982` pairs), computed `10,000` fresh safety deltas on an independent deterministic CCRL sample (fixing an upstream unsorted-`os.walk` cross-OS bug), verified `100.00%` exact Markov `FXSplitLc0` parity on CPU & `L40S`, and ran all `10,368` conditions in Strict FP32 (`15.77` L40S GPU-hr, **`$35.77`** metered / **`$0.00`** billed; [`logs/modal_billing_summary.json`](logs/modal_billing_summary.json)).
-- **Layout:** `src/cpnn/` (library + `fast_gpu.py`) · `modal_app.py` (Modal 1.7 orchestrator) · `scripts/01..07_*.py` (local reproduction, Space bundle export, HF Space publish & Kokoro narration render) · `space/` (10-scene narrated interactive React/Vite/Three.js explainer & 2D playable chess lab) · `logs/` (sanitized JSON audits, Modal telemetry & billing receipt) · `outputs/` (metrics & publication plots) · [`trace/agent_workflow_trace.md`](trace/agent_workflow_trace.md) · [`VERDICT.md`](VERDICT.md).
+- **Layout:** `src/cpnn/` (library + `fast_gpu.py`) · `modal_app.py` (Modal 1.7 orchestrator) · `scripts/01..08_*.py` (local reproduction, Space bundle export, HF Space publish, Kokoro narration render & zero-pickle HF Dataset publisher) · `space/` (10-scene narrated interactive React/Vite/Three.js explainer & 2D playable chess lab) · `logs/` (sanitized JSON audits, Modal telemetry & billing receipt) · `outputs/` (metrics & publication plots) · [`trace/agent_workflow_trace.md`](trace/agent_workflow_trace.md) · [`VERDICT.md`](VERDICT.md).
 
 ## Citation & License
 

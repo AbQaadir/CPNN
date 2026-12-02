@@ -2,7 +2,8 @@
 
 **Verdict:** **`VERIFIED (100% Full Paper Claims + 50 Matched Random Controls)`**  
 **Paper:** *The Algorithm Is Not the Behavior: Learned Priors Override Look-Ahead in a Chess-Playing Neural Network* (Sandmann, Lapuschkin, Samek — NeurIPS 2026 Oral)  
-**Hardware:** Apple M5 Pro CPU (local audits & parity) + 8× NVIDIA L40S on Modal (100% Strict IEEE FP32, `allow_tf32=False`)
+**Hardware:** Apple M5 Pro CPU (local audits & parity) + 8× NVIDIA L40S on Modal (100% Strict IEEE FP32, `allow_tf32=False`)  
+**Public Interactive Space:** https://huggingface.co/spaces/Qaadir/CPNN · **Complete Zero-Pickle Modal Artifacts Dataset:** https://huggingface.co/datasets/Qaadir/CPNN-repro-artifacts
 
 ---
 

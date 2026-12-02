@@ -4,6 +4,7 @@ import {
   RotateCcw,
   Github,
   BookOpen,
+  Database,
   Cpu,
   ShieldCheck,
   Gamepad2,
@@ -245,6 +246,17 @@ export const Scene7Finale: React.FC<Props> = ({
               <Gamepad2 className="w-4 h-4 text-teal-300" />
               Play 8 Puzzles
             </button>
+
+            <a
+              href="https://huggingface.co/datasets/Qaadir/CPNN-repro-artifacts"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-slate-900/75 hover:bg-slate-800 border border-sky-500/40 text-sky-200 font-semibold text-xs sm:text-sm transition"
+              title="Download all 103.69M Strict-FP32 Modal sweep outcomes, 64 FP32 steering vectors & audits (Zero-Pickle Parquet/Safetensors)"
+            >
+              <Database className="w-4 h-4 text-sky-300" />
+              Modal Dataset (HF)
+            </a>
 
             <a
               href="https://arxiv.org/abs/2508.21380"
