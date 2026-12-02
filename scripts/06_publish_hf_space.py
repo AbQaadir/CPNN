@@ -25,12 +25,12 @@ SPACE_README_CONTENT = """---
 title: CPNN — Leela Concept Steering Repro
 emoji: ♟️
 colorFrom: indigo
-colorTo: teal
+colorTo: green
 sdk: static
 app_file: app/index.html
 pinned: false
 license: mit
-short_description: 10-scene narrated interactive film & playable chess reproduction of Leela steering.
+short_description: 10-scene narrated chess film & Leela steering reproduction
 ---
 
 # ♟️ CPNN — Interactive Reproduction of *"The Algorithm Is Not the Behavior"*
