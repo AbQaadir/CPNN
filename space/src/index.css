@@ -1,0 +1,273 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    background:
+      radial-gradient(ellipse 80% 45% at 50% -10%, rgba(0, 184, 148, 0.14), transparent 65%),
+      radial-gradient(ellipse 60% 40% at 90% 15%, rgba(230, 159, 0, 0.08), transparent 60%),
+      #080c14;
+    min-height: 100vh;
+  }
+
+  .font-editorial {
+    font-family: "Ubuntu Mono", ui-monospace, SFMono-Regular, monospace;
+    letter-spacing: -0.02em;
+  }
+
+  .font-mono-code {
+    font-family: "Ubuntu Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  h1,
+  h2,
+  h3,
+  button,
+  header,
+  nav {
+    font-family: "Ubuntu Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+@keyframes cinemaFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: cinemaFadeIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cinema-stagger-1 {
+  animation: heroRise 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+.cinema-stagger-2 {
+  animation: heroRise 0.82s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+.cinema-stagger-3 {
+  animation: heroRise 0.82s cubic-bezier(0.16, 1, 0.3, 1) 0.34s both;
+}
+.cinema-stagger-4 {
+  animation: heroRise 0.82s cubic-bezier(0.16, 1, 0.3, 1) 0.48s both;
+}
+
+@keyframes signalFlow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.anim-signal-flow {
+  stroke-dasharray: 6 6;
+  animation: signalFlow 1.1s linear infinite;
+}
+
+.anim-signal-flow-slow {
+  stroke-dasharray: 8 10;
+  animation: signalFlow 2.1s linear infinite;
+}
+
+@keyframes shockwaveRing {
+  0% {
+    transform: scale(0.42);
+    opacity: 0.92;
+  }
+  70% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.anim-shockwave {
+  animation: shockwaveRing 1.35s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes stampPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.72) translateY(8px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.04) translateY(-1px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.anim-stamp-1 { animation: stampPop 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both; }
+.anim-stamp-2 { animation: stampPop 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both; }
+.anim-stamp-3 { animation: stampPop 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.30s both; }
+.anim-stamp-4 { animation: stampPop 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.42s both; }
+
+@keyframes alarmPulse {
+  0%, 100% {
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 0.92;
+  }
+}
+
+.anim-alarm-pulse {
+  animation: alarmPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes rewindSweep {
+  0% {
+    transform: translateX(115%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(-115%);
+    opacity: 0;
+  }
+}
+
+.anim-rewind-sweep {
+  animation: rewindSweep 1.25s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .cinema-stagger-1,
+  .cinema-stagger-2,
+  .cinema-stagger-3,
+  .cinema-stagger-4,
+  .eq-bar-1,
+  .eq-bar-2,
+  .eq-bar-3,
+  .anim-signal-flow,
+  .anim-signal-flow-slow,
+  .anim-shockwave,
+  .anim-stamp-1,
+  .anim-stamp-2,
+  .anim-stamp-3,
+  .anim-stamp-4,
+  .anim-alarm-pulse,
+  .anim-rewind-sweep {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@keyframes eqPulse {
+  0%, 100% { height: 25%; }
+  50% { height: 100%; }
+}
+
+.eq-bar-1 { animation: eqPulse 0.65s ease-in-out infinite; }
+.eq-bar-2 { animation: eqPulse 0.52s ease-in-out 0.16s infinite; }
+.eq-bar-3 { animation: eqPulse 0.74s ease-in-out 0.3s infinite; }
+
+/* Custom sleek rounded range slider for steering strength alpha */
+input[type="range"].alpha-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type="range"].alpha-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #00d4aa;
+  border: 2.5px solid #080c14;
+  box-shadow: 0 0 0 2px rgba(0, 212, 170, 0.45), 0 4px 12px rgba(0, 212, 170, 0.4);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+input[type="range"].alpha-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].alpha-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #00d4aa;
+  border: 2.5px solid #080c14;
+  cursor: pointer;
+}
+
+/* Sleek rounded timeline scrubber in MovieTransportBar */
+input[type="range"].cinema-scrubber {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type="range"].cinema-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #2dd4bf;
+  border: 2px solid #080c14;
+  box-shadow: 0 0 10px rgba(45, 212, 191, 0.55);
+  cursor: pointer;
+}
+
+input[type="range"].cinema-scrubber::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #2dd4bf;
+  border: 2px solid #080c14;
+  cursor: pointer;
+}
+
+/* Subtle rounded scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0b101b;
+}
+::-webkit-scrollbar-thumb {
+  background: #243047;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334362;
+}

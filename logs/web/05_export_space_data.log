@@ -1,0 +1,8 @@
+W1202 16:15:51.683000 15277 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+<REPO_ROOT>/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:381.)
+  x = x[pos_axes_slices]
+=== Exporting verified Space data bundle -> space/public/data/repro_bundle.json ===
+Evaluating 12 real forgotten->recovered showcase puzzles across 13 strengths on CPU...
+Using device: cpu
+Exported 12 real showcase puzzles!
+Wrote space/public/data/repro_bundle.json (141.3 KB)

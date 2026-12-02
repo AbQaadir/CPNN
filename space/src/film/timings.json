@@ -1,0 +1,322 @@
+[
+  {
+    "scene": 0,
+    "chapter_id": "search-tree",
+    "visual": "s1_engines",
+    "text": "Most chess computers, like Stockfish, play by brute-force search. Before making a move, they branch out like a giant tree, calculating millions of possible future positions.",
+    "start": 0.0,
+    "end": 13.075
+  },
+  {
+    "scene": 1,
+    "chapter_id": "leela-brain",
+    "visual": "s1_leela",
+    "text": "Leela Chess Zero can play in a completely different way. Here we switch off search entirely, leaving only its raw neural network. It looks at the board once, passes the position up through fifteen stacked thinking layers, and picks a move purely from intuition.",
+    "start": 13.075,
+    "end": 31.425
+  },
+  {
+    "scene": 2,
+    "chapter_id": "paradox",
+    "visual": "s1_paradox",
+    "text": "Shockingly, even in one single glance with zero tree search, Leela solves eighty-eight point five six percent of hard chess puzzles. Yet on thousands of winning positions, Leela suddenly chickens out and throws away checkmate. Let's watch three real examples, move by move.",
+    "start": 31.425,
+    "end": 51.45
+  },
+  {
+    "scene": 3,
+    "chapter_id": "mysteries",
+    "visual": "s2_e1_intro",
+    "text": "Example one. White is to move, with a forced checkmate in two.",
+    "start": 51.45,
+    "end": 57.125
+  },
+  {
+    "scene": 3,
+    "chapter_id": "mysteries",
+    "visual": "s2_e1_m1",
+    "text": "First, White sacrifices the queen on h7 with check, giving up its strongest piece.",
+    "start": 57.125,
+    "end": 64.625
+  },
+  {
+    "scene": 3,
+    "chapter_id": "mysteries",
+    "visual": "s2_e1_m2",
+    "text": "Black's king has no choice \u2014 it must capture the queen.",
+    "start": 64.625,
+    "end": 69.825
+  },
+  {
+    "scene": 3,
+    "chapter_id": "mysteries",
+    "visual": "s2_e1_m3",
+    "text": "Now the white rook swings over to h3 for instant checkmate.",
+    "start": 69.825,
+    "end": 75.825
+  },
+  {
+    "scene": 3,
+    "chapter_id": "mysteries",
+    "visual": "s2_e1_blunder",
+    "text": "Now rewind and ask Leela to move. Instead of sacrificing the queen, Leela chickens out and retreats safely to h5 \u2014 throwing away checkmate.",
+    "start": 75.825,
+    "end": 87.6
+  },
+  {
+    "scene": 3,
+    "chapter_id": "mysteries",
+    "visual": "s2_e2_intro",
+    "text": "And it is not just queen sacrifices. In example two, Black is to move.",
+    "start": 87.6,
+    "end": 94.025
+  },
+  {
+    "scene": 3,
+    "chapter_id": "mysteries",
+    "visual": "s2_e2_m1",
+    "text": "First, Black sacrifices the rook on h2 with check.",
+    "start": 94.025,
+    "end": 99.45
+  },
+  {
+    "scene": 3,
+    "chapter_id": "mysteries",
+    "visual": "s2_e2_m2",
+    "text": "White's king is forced to capture the rook.",
+    "start": 99.45,
+    "end": 103.5
+  },
+  {
+    "scene": 3,
+    "chapter_id": "mysteries",
+    "visual": "s2_e2_m3",
+    "text": "Then Black's queen glides straight down to g2 for checkmate.",
+    "start": 103.5,
+    "end": 109.3
+  },
+  {
+    "scene": 3,
+    "chapter_id": "mysteries",
+    "visual": "s2_e2_blunder",
+    "text": "Rewind again. What does Leela play? It refuses the rook sacrifice and creeps safely to g3 \u2014 missing mate.",
+    "start": 109.3,
+    "end": 118.725
+  },
+  {
+    "scene": 3,
+    "chapter_id": "mysteries",
+    "visual": "s2_e3_intro",
+    "text": "Even in deeper three-move attacks, the same thing happens. Look at example three.",
+    "start": 118.725,
+    "end": 125.325
+  },
+  {
+    "scene": 3,
+    "chapter_id": "mysteries",
+    "visual": "s2_e3_m1",
+    "text": "First, White sacrifices the queen on f8 with check.",
+    "start": 125.325,
+    "end": 130.725
+  },
+  {
+    "scene": 3,
+    "chapter_id": "mysteries",
+    "visual": "s2_e3_m2",
+    "text": "Black's king is forced to capture on f8.",
+    "start": 130.725,
+    "end": 135.125
+  },
+  {
+    "scene": 3,
+    "chapter_id": "mysteries",
+    "visual": "s2_e3_m3",
+    "text": "White's rook charges down to d8 with check.",
+    "start": 135.125,
+    "end": 139.4
+  },
+  {
+    "scene": 3,
+    "chapter_id": "mysteries",
+    "visual": "s2_e3_m4",
+    "text": "Black's knight is forced to drop back and block on e8.",
+    "start": 139.4,
+    "end": 144.45
+  },
+  {
+    "scene": 3,
+    "chapter_id": "mysteries",
+    "visual": "s2_e3_m5",
+    "text": "Finally, White's second rook captures on e8 for back-rank checkmate.",
+    "start": 144.45,
+    "end": 150.9
+  },
+  {
+    "scene": 3,
+    "chapter_id": "mysteries",
+    "visual": "s2_e3_blunder",
+    "text": "Rewind one last time. Instead of the winning sacrifice, Leela lifts its rook passively to e3.",
+    "start": 150.9,
+    "end": 159.65
+  },
+  {
+    "scene": 3,
+    "chapter_id": "mysteries",
+    "visual": "s2_try",
+    "text": "Pause right here to click the pieces and solve any of these three puzzles yourself \u2014 or keep watching as we look inside Leela's brain.",
+    "start": 159.65,
+    "end": 170.325
+  },
+  {
+    "scene": 4,
+    "chapter_id": "brain-scan",
+    "visual": "s3_analogy",
+    "text": "How can we see what a neural network is thinking? Imagine Leela's brain as a fifteen-floor office building. The chessboard enters the ground lobby. Each floor improves the plan and sends a memo upstairs, until the top floor announces the move.",
+    "start": 170.325,
+    "end": 187.975
+  },
+  {
+    "scene": 4,
+    "chapter_id": "brain-scan",
+    "visual": "s3_early",
+    "text": "Scientists placed a readout window on every floor to ask which move Leela favors right then. On the lowest floors, input through floor one, Leela is simply reading piece positions and ordinary captures.",
+    "start": 187.975,
+    "end": 202.725
+  },
+  {
+    "scene": 4,
+    "chapter_id": "brain-scan",
+    "visual": "s3_eureka",
+    "text": "Then look at floor two. Leela already discovers the winning queen sacrifice, and keeps it as its number-one plan for eleven straight floors, all the way up through floor twelve.",
+    "start": 202.725,
+    "end": 215.5
+  },
+  {
+    "scene": 4,
+    "chapter_id": "brain-scan",
+    "visual": "s3_override",
+    "text": "Then right at floor thirteen and the top output, an alarm goes off. Leela vetoes its own checkmate and swaps in the safe blunder, Queen to h5.",
+    "start": 215.5,
+    "end": 227.55
+  },
+  {
+    "scene": 5,
+    "chapter_id": "culprit",
+    "visual": "s4_bold",
+    "text": "Why did Leela panic on the upper floors? Because two competing voices live inside one brain. The lower floors act like a bold tactician, willing to tolerate opponent threats whenever a forced attack wins.",
+    "start": 227.55,
+    "end": 243.175
+  },
+  {
+    "scene": 5,
+    "chapter_id": "culprit",
+    "visual": "s4_habit",
+    "text": "The upper floors, from floor eleven to the top, enforce a cautious safety habit learned from millions of games: never leave your pieces exposed to opponent threats.",
+    "start": 243.175,
+    "end": 255.3
+  },
+  {
+    "scene": 5,
+    "chapter_id": "culprit",
+    "visual": "s4_clash",
+    "text": "Right where the sacrifices disappear, that safety habit spikes sharply upward and overpowers the checkmate.",
+    "start": 255.3,
+    "end": 264.05
+  },
+  {
+    "scene": 6,
+    "chapter_id": "play-and-steer",
+    "visual": "s5_dial",
+    "text": "To prove this causally, we do not retrain the network and we do not add search. We find the exact neural direction for opponent threats at floor thirteen, and attach a single volume dial. At zero, Leela still retreats to h5.",
+    "start": 264.05,
+    "end": 281.65
+  },
+  {
+    "scene": 6,
+    "chapter_id": "play-and-steer",
+    "visual": "s5_flip",
+    "text": "Now turn that one dial down to minus zero point five, quieting the safety alarm. Instantly, the queen sacrifice surges from nine percent to forty-six percent, jumping back to number one.",
+    "start": 281.65,
+    "end": 296.725
+  },
+  {
+    "scene": 6,
+    "chapter_id": "play-and-steer",
+    "visual": "s5_m1",
+    "text": "Back on the board, Leela now plays Queen takes h7 with check.",
+    "start": 296.725,
+    "end": 302.5
+  },
+  {
+    "scene": 6,
+    "chapter_id": "play-and-steer",
+    "visual": "s5_m2",
+    "text": "Black's king is forced to capture.",
+    "start": 302.5,
+    "end": 306.25
+  },
+  {
+    "scene": 6,
+    "chapter_id": "play-and-steer",
+    "visual": "s5_m3",
+    "text": "And the white rook swings to h3 for checkmate. Pause here anytime to switch into Play Mode and solve eight forgotten puzzles yourself.",
+    "start": 306.25,
+    "end": 317.075
+  },
+  {
+    "scene": 7,
+    "chapter_id": "rescue",
+    "visual": "s6_zero",
+    "text": "Does this single dial work beyond a handful of boards? Next, we test a separate set of puzzles Leela originally failed. After removing fifty-three overlaps, eight thousand five hundred and ninety-five forgotten puzzles remain, all at zero percent accuracy.",
+    "start": 317.075,
+    "end": 336.35
+  },
+  {
+    "scene": 7,
+    "chapter_id": "rescue",
+    "visual": "s6_wave",
+    "text": "Freezing the same floor thirteen dial at minus zero point five, a wave of recoveries sweeps across the dataset: six thousand one hundred and thirty-six puzzles solved right away, over seventy-one percent.",
+    "start": 336.35,
+    "end": 352.2
+  },
+  {
+    "scene": 7,
+    "chapter_id": "rescue",
+    "visual": "s6_norm",
+    "text": "Estimating the layer scale across ten thousand positions raises recovery to seventy-one point six nine percent, matching the paper's seventy-one point seven percent target to one hundredth of a point.",
+    "start": 352.2,
+    "end": 367.725
+  },
+  {
+    "scene": 8,
+    "chapter_id": "not-luck",
+    "visual": "s7_base",
+    "text": "Could any random nudge inside the network get lucky? On ten thousand general chess puzzles, unsteered Leela solves eighty-eight point five six percent.",
+    "start": 367.725,
+    "end": 378.975
+  },
+  {
+    "scene": 8,
+    "chapter_id": "not-luck",
+    "visual": "s7_random",
+    "text": "We tested fifty completely random neural directions across every single layer, running over one hundred million strict thirty-two-bit evaluations on eight L40S GPUs. At layer thirteen, those fifty random dials average just eighty-eight point nine six percent.",
+    "start": 378.975,
+    "end": 399.625
+  },
+  {
+    "scene": 8,
+    "chapter_id": "not-luck",
+    "visual": "s7_peak",
+    "text": "Only our opponent-threat dial at layer thirteen breaks away, reaching ninety-two point three eight percent, ranking number one out of fifty-one and winning all two hundred held-out splits.",
+    "start": 399.625,
+    "end": 413.325
+  },
+  {
+    "scene": 9,
+    "chapter_id": "verified",
+    "visual": "s8_finale",
+    "text": "Verdict: verified. Every headline claim of The Algorithm Is Not the Behavior holds up under independent reproduction with zero shortcuts. Replay the story, try solving more puzzles, or open the paper and GitHub repository to inspect every script, audit, and compute receipt.",
+    "start": 413.325,
+    "end": 434.45
+  }
+]

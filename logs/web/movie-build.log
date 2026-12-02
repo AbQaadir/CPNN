@@ -1,0 +1,19 @@
+
+> cpnn-explainer-space@1.0.0 build
+> tsc -b && vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 1617 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                   1.42 kB │ gzip:   0.81 kB
+dist/assets/index-CMsg87KC.css                   79.72 kB │ gzip:  12.10 kB
+dist/assets/LandingChessBackground-DLuN4EAe.js   20.13 kB │ gzip:   8.07 kB
+dist/assets/index-DLli52nt.js                   962.01 kB │ gzip: 265.44 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.05s

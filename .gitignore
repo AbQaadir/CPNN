@@ -44,3 +44,9 @@ outputs/steering_modal/shards/
 outputs/steering_modal/*.pkl
 outputs/steering_modal/*.pkl.gz
 outputs/steering_modal/*.lock
+
+# Interactive Space build caches & HF staging folder
+space/node_modules/
+space/dist/
+space/*.tsbuildinfo
+dist_hf_space/
