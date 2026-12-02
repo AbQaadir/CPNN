@@ -40,6 +40,7 @@ export default function App() {
 
   // Master Audio-Clock Cinema State
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const mainRef = useRef<HTMLElement | null>(null);
   const [showTitleCard, setShowTitleCard] = useState(true);
   const [currentTimeSec, setCurrentTimeSec] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -105,6 +106,11 @@ export default function App() {
   useEffect(() => {
     if (audioRef.current) audioRef.current.muted = muted;
   }, [muted]);
+
+  // Reset mobile scroll position to top whenever scene or title card changes
+  useEffect(() => {
+    mainRef.current?.scrollTo({ top: 0 });
+  }, [currentScene, showTitleCard]);
 
   /** Always unmutes & starts Kokoro-82M voice synchronously inside user click gesture */
   const playAudioWithVoice = useCallback((targetSec?: number) => {
@@ -296,7 +302,7 @@ export default function App() {
   const activeChapter = chapters[currentScene] ?? chapters[0];
 
   return (
-    <div className="relative h-screen overflow-hidden text-slate-100 flex flex-col">
+    <div className="relative h-[100dvh] overflow-hidden text-slate-100 flex flex-col">
       {/* Luxury 3D Obsidian & Silver Chess Studio Background — Landing Page ONLY */}
       {showTitleCard && (
         <Suspense fallback={null}>
@@ -347,13 +353,22 @@ export default function App() {
           </button>
 
           {!showTitleCard && (
-            <div className="hidden md:flex items-center gap-2 text-xs font-mono-code text-slate-400">
-              <span className="text-teal-300 font-semibold">
-                Scene {currentScene + 1}/{chapters.length}
-              </span>
-              <span className="text-slate-600">·</span>
-              <span className="text-slate-200">{activeChapter.fullTitle}</span>
-            </div>
+            <>
+              <div className="flex md:hidden items-center gap-1 min-w-0 px-2 py-0.5 rounded-full bg-slate-900/90 border border-slate-800 text-[11px] font-mono-code">
+                <span className="text-teal-300 font-semibold shrink-0">
+                  {currentScene + 1}/{chapters.length}
+                </span>
+                <span className="text-slate-600 shrink-0">·</span>
+                <span className="text-slate-200 truncate">{activeChapter.shortTitle}</span>
+              </div>
+              <div className="hidden md:flex items-center gap-2 text-xs font-mono-code text-slate-400">
+                <span className="text-teal-300 font-semibold">
+                  Scene {currentScene + 1}/{chapters.length}
+                </span>
+                <span className="text-slate-600">·</span>
+                <span className="text-slate-200">{activeChapter.fullTitle}</span>
+              </div>
+            </>
           )}
 
           <div className="flex items-center gap-2">
@@ -382,9 +397,18 @@ export default function App() {
         </div>
       </header>
 
-      {/* Main Full-Viewport Cinema Stage (uses 100% of available height & width on desktop!) */}
-      <main className="relative z-10 flex-1 min-h-0 overflow-y-auto lg:overflow-hidden px-4 sm:px-6 py-3 flex flex-col">
-        <div className="w-full max-w-[1400px] mx-auto flex-1 min-h-0 flex flex-col">
+      {/* Main Full-Viewport Cinema Stage (natural vertical scroll on mobile; 100% locked theater on lg+) */}
+      <main
+        ref={mainRef}
+        className="relative z-10 flex-1 min-h-0 overflow-y-auto overscroll-y-contain lg:overflow-hidden px-3.5 sm:px-6 py-3 flex flex-col"
+      >
+        <div
+          className={
+            showTitleCard
+              ? "w-full max-w-[1400px] mx-auto flex-1 min-h-0 flex flex-col"
+              : "w-full max-w-[1400px] mx-auto lg:flex-1 lg:min-h-0 flex flex-col"
+          }
+        >
           {showTitleCard && (
             <Scene1MeetLeela
               onStartMovie={handleStartMovie}

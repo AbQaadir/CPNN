@@ -157,7 +157,7 @@ export const Scene5RescueMosaic: React.FC<Props> = ({
   const funnelHighlight = activeMode === "zero" && cueProgress > 0.35;
 
   return (
-    <div className="w-full h-full flex-1 min-h-0 flex flex-col gap-3 animate-fade-in">
+    <div className="w-full lg:h-full lg:flex-1 lg:min-h-0 flex flex-col gap-3 pb-3 lg:pb-0 animate-fade-in">
       {/* Slim Header + Leakage-Clean Funnel Strip */}
       <div className="shrink-0 flex flex-col lg:flex-row lg:items-end justify-between gap-2">
         <div>
@@ -189,10 +189,10 @@ export const Scene5RescueMosaic: React.FC<Props> = ({
       </div>
 
       {/* Equal-Height Full-Viewport 2-Column Stage */}
-      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+      <div className="lg:flex-1 lg:min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-stretch">
         {/* LEFT (6 cols): Huge Centered 8,595-Dot Canvas Mosaic */}
-        <div className="lg:col-span-6 h-full min-h-0 rounded-2xl border border-slate-800 bg-[#0B101B] p-4 shadow-2xl flex flex-col justify-between gap-3">
-          <div className="shrink-0 flex items-center justify-between text-xs font-mono-code text-slate-400">
+        <div className="lg:col-span-6 lg:h-full lg:min-h-0 rounded-2xl border border-slate-800 bg-[#0B101B] p-4 shadow-2xl flex flex-col justify-between gap-3">
+          <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 text-xs font-mono-code text-slate-400">
             <span>Every 1 Dot = 1 Real Forgotten Puzzle (8,595)</span>
             <span className={applied ? "text-teal-300 font-semibold" : "text-rose-300"}>
               {activeMode === "n10k"
@@ -203,8 +203,8 @@ export const Scene5RescueMosaic: React.FC<Props> = ({
             </span>
           </div>
 
-          <div className="flex-1 min-h-0 w-full flex items-center justify-center">
-            <div className="h-full max-h-[540px] aspect-square max-w-full relative rounded-xl overflow-hidden border border-slate-800/90 bg-[#080C15]">
+          <div className="lg:flex-1 lg:min-h-0 w-full flex items-center justify-center">
+            <div className="w-full max-w-[295px] sm:max-w-[380px] lg:h-full lg:w-auto lg:max-h-[540px] aspect-square max-w-full relative rounded-xl overflow-hidden border border-slate-800/90 bg-[#080C15]">
               <canvas
                 ref={canvasRef}
                 className="w-full h-full block"
@@ -227,11 +227,13 @@ export const Scene5RescueMosaic: React.FC<Props> = ({
         </div>
 
         {/* RIGHT (6 cols): Live Recovery Counter, Norm Comparison Bars & Interactive Wave Triggers */}
-        <div className="lg:col-span-6 h-full min-h-0 rounded-2xl border border-slate-800 bg-[#0D1320]/95 p-6 shadow-xl flex flex-col justify-between gap-5">
+        <div className="lg:col-span-6 lg:h-full lg:min-h-0 rounded-2xl border border-slate-800 bg-[#0D1320]/95 p-4 sm:p-6 shadow-xl flex flex-col justify-between gap-4 sm:gap-5">
           <div className="flex items-baseline justify-between gap-4">
             <div>
-              <div className="text-xs font-mono-code uppercase text-slate-400">Puzzles Recovered (Frozen α = -0.5)</div>
-              <div className="text-5xl sm:text-6xl font-mono-code font-bold text-teal-300 mt-1 tabular-nums">
+              <div className="text-xs font-mono-code uppercase text-slate-400">
+                Puzzles Recovered (Frozen <span className="normal-case">α</span> = -0.5)
+              </div>
+              <div className="text-4xl sm:text-6xl font-mono-code font-bold text-teal-300 mt-1 tabular-nums">
                 {currentPct.toFixed(2)}%
               </div>
             </div>

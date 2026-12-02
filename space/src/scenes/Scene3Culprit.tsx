@@ -95,7 +95,7 @@ export const Scene3Culprit: React.FC<Props> = ({
   const balancePct = clamp01((defVal - aggVal + 21) / 21) * 100;
 
   return (
-    <div className="w-full h-full flex-1 min-h-0 flex flex-col gap-3 animate-fade-in">
+    <div className="w-full lg:h-full lg:flex-1 lg:min-h-0 flex flex-col gap-3 pb-3 lg:pb-0 animate-fade-in">
       <div className="shrink-0 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div className="space-y-0.5">
           <span className="text-[11px] font-mono-code uppercase tracking-widest text-amber-400">
@@ -180,7 +180,7 @@ export const Scene3Culprit: React.FC<Props> = ({
       </div>
 
       {/* Full-Height Animated 4-Concept Stockfish 8 X-Crossover SVG Chart */}
-      <div className="flex-1 min-h-0 flex flex-col rounded-2xl border border-slate-800 bg-[#0D1320]/95 p-4 shadow-xl gap-2">
+      <div className="lg:flex-1 lg:min-h-0 flex flex-col rounded-2xl border border-slate-800 bg-[#0D1320]/95 p-3.5 sm:p-4 shadow-xl gap-2.5">
         <div className="shrink-0 flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono-code">
             <span className="text-sm font-semibold text-white inline-flex items-center gap-2 mr-2">
@@ -208,8 +208,12 @@ export const Scene3Culprit: React.FC<Props> = ({
           </div>
         </div>
 
-        <div className="flex-1 min-h-0 w-full flex items-center">
-          <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet" className="w-full h-full overflow-visible select-none">
+        <div className="overflow-x-auto lg:overflow-hidden lg:flex-1 lg:min-h-0 w-full flex items-center justify-start sm:justify-center py-1">
+          <svg
+            viewBox={`0 0 ${W} ${H}`}
+            preserveAspectRatio="xMidYMid meet"
+            className="min-w-[560px] sm:min-w-0 w-full h-[150px] sm:h-[210px] lg:h-full overflow-visible select-none shrink-0"
+          >
           {/* Early Bold vs Late Safety Spike background zones */}
           <rect x={xAt(0)} y={padT} width={xAt(6) - xAt(0)} height={plotH} fill="rgba(0,229,184,0.05)" rx="6" />
           <rect

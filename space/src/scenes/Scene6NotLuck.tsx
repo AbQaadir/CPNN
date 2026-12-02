@@ -103,7 +103,7 @@ export const Scene6NotLuck: React.FC<Props> = ({
   const barWidth = (v: number) => Math.max(8, ((v - 87.0) / (93.2 - 87.0)) * 100);
 
   return (
-    <div className="w-full h-full flex-1 min-h-0 flex flex-col gap-3 animate-fade-in">
+    <div className="w-full lg:h-full lg:flex-1 lg:min-h-0 flex flex-col gap-3 pb-3 lg:pb-0 animate-fade-in">
       <div className="shrink-0 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div className="space-y-0.5">
           <span className="text-[11px] font-mono-code uppercase tracking-widest text-sky-400">
@@ -121,9 +121,9 @@ export const Scene6NotLuck: React.FC<Props> = ({
         </div>
       </div>
 
-      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+      <div className="lg:flex-1 lg:min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-stretch">
         {/* LEFT: Full-Height Animated Horizontal Bar Race */}
-        <div className="lg:col-span-6 h-full rounded-2xl border border-slate-800 bg-[#0D1320]/95 p-6 flex flex-col justify-between gap-5 shadow-xl">
+        <div className="lg:col-span-6 lg:h-full rounded-2xl border border-slate-800 bg-[#0D1320]/95 p-4 sm:p-6 flex flex-col justify-between gap-4 sm:gap-5 shadow-xl">
           <div className="space-y-0.5">
             <div className="text-sm font-semibold text-white">
               Held-Out Solve Rate on 10,000 General Chess Puzzles (200 MCCV Splits)
@@ -185,7 +185,7 @@ export const Scene6NotLuck: React.FC<Props> = ({
           </div>
 
           <div
-            className={`grid grid-cols-4 gap-2 text-center font-mono-code transition-opacity duration-500 ${
+            className={`grid grid-cols-2 sm:grid-cols-4 gap-2 text-center font-mono-code transition-opacity duration-500 ${
               showPeak ? "opacity-100" : "opacity-35"
             }`}
           >
@@ -209,7 +209,7 @@ export const Scene6NotLuck: React.FC<Props> = ({
         </div>
 
         {/* RIGHT: Full-Height Animated Stroke-Drawn Figure 6 Steering Chart */}
-        <div className="lg:col-span-6 h-full rounded-2xl border border-slate-800 bg-[#0D1320]/95 p-5 flex flex-col gap-3 shadow-xl">
+        <div className="lg:col-span-6 lg:h-full rounded-2xl border border-slate-800 bg-[#0D1320]/95 p-4 sm:p-5 flex flex-col gap-3 shadow-xl">
           <div className="shrink-0 flex flex-wrap items-start justify-between gap-2">
             <div>
               <div className="text-sm font-semibold text-white">
@@ -233,7 +233,7 @@ export const Scene6NotLuck: React.FC<Props> = ({
             </button>
           </div>
 
-          <div className="flex-1 min-h-0 w-full flex items-center">
+          <div className="h-[235px] sm:h-[275px] lg:h-auto lg:flex-1 lg:min-h-0 w-full flex items-center">
             <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet" className="w-full h-full overflow-visible select-none">
             <defs>
               <clipPath id="rnd-band-clip">

@@ -73,14 +73,14 @@ export const Scene7Finale: React.FC<Props> = ({
   ];
 
   return (
-    <div className="w-full h-full flex-1 min-h-0 flex items-center justify-center py-2 animate-fade-in">
-      <div className="w-full max-w-5xl mx-auto flex flex-col gap-4 text-center">
+    <div className="w-full lg:h-full lg:flex-1 lg:min-h-0 flex flex-col justify-start lg:justify-center py-2 pb-4 lg:pb-2 animate-fade-in">
+      <div className="w-full max-w-5xl mx-auto flex flex-col gap-3.5 sm:gap-4 text-center">
         {/* Top Verdict Badge + Headline */}
         <div className="shrink-0 space-y-2">
           <div className="flex flex-wrap items-center justify-center gap-2">
-            <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 text-xs font-mono-code font-bold shadow-[0_0_30px_rgba(16,185,129,0.24)]">
-              <CheckCircle2 className="w-4 h-4" />
-              SCENE 10 OF 10 · FINAL VERDICT: {meta.verdict} · ZERO SHORTCUTS
+            <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 text-[10.5px] sm:text-xs font-mono-code font-bold shadow-[0_0_30px_rgba(16,185,129,0.24)]">
+              <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+              <span>SCENE 10/10 · VERDICT: {meta.verdict} · ZERO SHORTCUTS</span>
             </div>
             {solvedCount > 0 && (
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/45 text-amber-200 text-xs font-mono-code font-bold">
@@ -90,7 +90,7 @@ export const Scene7Finale: React.FC<Props> = ({
             )}
           </div>
 
-          <h2 className="text-2xl sm:text-3xl xl:text-4xl font-editorial font-semibold text-[#FAF7F0] leading-tight">
+          <h2 className="text-xl sm:text-3xl xl:text-4xl font-editorial font-semibold text-[#FAF7F0] leading-tight">
             The Algorithm Is Not the Behavior —{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 to-emerald-300">
               Independently Verified
@@ -98,9 +98,34 @@ export const Scene7Finale: React.FC<Props> = ({
           </h2>
         </div>
 
-        {/* Compact Animated Zero-Shortcut Verification Pipeline SVG */}
-        <div className="shrink-0 rounded-2xl border border-slate-800/90 bg-[#0B101B]/95 px-5 py-2.5 shadow-xl">
-          <svg viewBox="0 0 700 58" className="w-full h-auto max-h-[72px] select-none">
+        {/* Compact Mobile Verification Pipeline Grid (< sm) + Horizontal SVG Pipeline (sm+) */}
+        <div className="shrink-0 rounded-2xl border border-slate-800/90 bg-[#0B101B]/95 px-3.5 sm:px-5 py-2.5 shadow-xl">
+          <div className="grid grid-cols-2 gap-2 sm:hidden text-left font-mono-code">
+            {PIPELINE_NODES.map((node, idx) => {
+              const isLast = idx === PIPELINE_NODES.length - 1;
+              return (
+                <div
+                  key={node.title}
+                  className={`rounded-xl border px-2.5 py-2 flex items-center gap-2 ${
+                    isLast
+                      ? "col-span-2 bg-emerald-950/45 border-emerald-400/50 justify-center"
+                      : "bg-slate-900/80 border-slate-800"
+                  }`}
+                >
+                  <CheckCircle2
+                    className={`w-3.5 h-3.5 shrink-0 ${isLast ? "text-emerald-300" : "text-teal-300"}`}
+                  />
+                  <div className="min-w-0">
+                    <div className={`text-[11px] font-bold leading-tight ${isLast ? "text-emerald-200" : "text-white"}`}>
+                      {node.title}
+                    </div>
+                    <div className="text-[10px] text-slate-400 leading-tight">{node.sub}</div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <svg viewBox="0 0 700 58" className="hidden sm:block w-full h-auto max-h-[72px] select-none">
             <defs>
               <linearGradient id="pipe-grad" x1="0" y1="0" x2="1" y2="0">
                 <stop offset="0%" stopColor="#38BDF8" />

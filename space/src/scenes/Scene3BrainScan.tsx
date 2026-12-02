@@ -169,7 +169,7 @@ export const Scene3BrainScan: React.FC<Props> = ({
     typeof cur.blunder_prob_pct === "number" ? cur.blunder_prob_pct : layerIdx === 15 ? blunderFinalPct : 0;
 
   return (
-    <div className="w-full h-full flex-1 min-h-0 flex flex-col gap-3 animate-fade-in">
+    <div className="w-full lg:h-full lg:flex-1 lg:min-h-0 flex flex-col gap-3 pb-3 lg:pb-0 animate-fade-in">
       {/* Slim Header + 3-Puzzle Switcher + Simple/Technical Toggle */}
       <div className="shrink-0 flex flex-col lg:flex-row lg:items-center justify-between gap-2">
         <div>
@@ -224,10 +224,10 @@ export const Scene3BrainScan: React.FC<Props> = ({
         </div>
       </div>
 
-      {/* Main Equal-Height Full-Stage 2-Column Console (Exact Pixel Top & Bottom Alignment!) */}
-      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-        {/* LEFT (6 cols): Full-Height 3D 15-Floor Building (ResizeObserver fills 100% of column height!) */}
-        <div className="lg:col-span-6 h-full min-h-0">
+      {/* Main Equal-Height Full-Stage 2-Column Console (Exact Pixel Top & Bottom Alignment on lg+!) */}
+      <div className="lg:flex-1 lg:min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        {/* LEFT (6 cols): Full-Height 3D 15-Floor Building (explicit height on mobile, ResizeObserver fills lg+!) */}
+        <div className="lg:col-span-6 h-[310px] sm:h-[370px] lg:h-full lg:min-h-0">
           <ResidualTower3D
             key={`${puzzle.puzzle_id}-${simpleMode}`}
             bundle={bundle}
@@ -243,7 +243,7 @@ export const Scene3BrainScan: React.FC<Props> = ({
         </div>
 
         {/* RIGHT (6 cols): Mind-Reader Board + Full-Flex Real Post-LN Probability Wave */}
-        <div className="lg:col-span-6 h-full min-h-0 flex flex-col gap-3">
+        <div className="lg:col-span-6 lg:h-full lg:min-h-0 flex flex-col gap-3">
           {/* Top Half: Mind-Reader Board + Live Telemetry Card */}
           <div className="shrink-0 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center rounded-2xl border border-slate-800/90 bg-[#0D1320]/95 p-4 shadow-xl">
             <div className="sm:col-span-5 max-w-[215px] w-full mx-auto">
@@ -345,13 +345,15 @@ export const Scene3BrainScan: React.FC<Props> = ({
           </div>
 
           {/* Bottom Half: REAL Animated Post-LN Logit Lens Probability Curve (Stretches to Align With 3D Tower!) */}
-          <div className="flex-1 min-h-0 flex flex-col rounded-2xl border border-slate-800/90 bg-[#0D1320]/95 p-4 shadow-xl gap-2">
-            <div className="shrink-0 flex items-center justify-between text-xs gap-2">
-              <span className="inline-flex items-center gap-1.5 font-semibold text-white truncate">
+          <div className="lg:flex-1 lg:min-h-0 flex flex-col rounded-2xl border border-slate-800/90 bg-[#0D1320]/95 p-3.5 sm:p-4 shadow-xl gap-2">
+            <div className="shrink-0 flex flex-wrap items-center justify-between text-xs gap-2">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-white min-w-0">
                 <Activity className="w-3.5 h-3.5 text-teal-400 shrink-0" />
-                {simpleMode
-                  ? `Real Thought Scan: ${solSan} peaks at ${peakStep.sol_prob_pct.toFixed(0)}% (${solvedCount} floors)`
-                  : `Post-LN Logit Lens P(move) · ${puzzle.puzzle_id}`}
+                <span className="truncate">
+                  {simpleMode
+                    ? `Thought Scan: ${solSan} peaks ${peakStep.sol_prob_pct.toFixed(0)}% (${solvedCount} floors)`
+                    : `Post-LN Logit Lens P(move) · ${puzzle.puzzle_id}`}
+                </span>
               </span>
               <div className="flex items-center gap-2.5 text-[10.5px] font-mono-code shrink-0">
                 <span className="text-teal-300">— {solSan}</span>
@@ -359,7 +361,7 @@ export const Scene3BrainScan: React.FC<Props> = ({
               </div>
             </div>
 
-            <div className="flex-1 min-h-0 w-full flex items-center">
+            <div className="h-[195px] sm:h-[225px] lg:h-auto lg:flex-1 lg:min-h-0 w-full flex items-center">
               <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet" className="w-full h-full overflow-visible select-none">
               <defs>
                 <linearGradient id="mate-area-fill" x1="0" y1="0" x2="0" y2="1">

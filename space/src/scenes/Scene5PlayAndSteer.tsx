@@ -187,7 +187,7 @@ export const Scene5PlayAndSteer: React.FC<Props> = ({
   const ffnColor = isSteerSolved ? "#00E5B8" : effectiveAlpha > 0 ? "#F43F5E" : "#F59E0B";
 
   return (
-    <div className="w-full h-full flex-1 min-h-0 flex flex-col gap-3 animate-fade-in">
+    <div className="w-full lg:h-full lg:flex-1 lg:min-h-0 flex flex-col gap-3 pb-3 lg:pb-0 animate-fade-in">
       {/* Header + 8 Playable Puzzle Chips */}
       <div className="shrink-0 flex flex-col lg:flex-row lg:items-center justify-between gap-2">
         <div>
@@ -201,14 +201,14 @@ export const Scene5PlayAndSteer: React.FC<Props> = ({
           </h2>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-nowrap overflow-x-auto sm:flex-wrap items-center gap-1.5 pb-0.5 sm:pb-0">
           {playableList.map((p, idx) => {
             const done = solvedPuzzleIds.includes(p.puzzle_id);
             return (
               <button
                 key={p.puzzle_id}
                 onClick={() => handleUserPuzzle(idx)}
-                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-mono-code border transition cursor-pointer ${
+                className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 sm:py-1 rounded-lg text-xs font-mono-code border transition cursor-pointer ${
                   idx === puzzleIdx
                     ? "bg-teal-500/20 border-teal-400 text-teal-200"
                     : done
@@ -226,10 +226,10 @@ export const Scene5PlayAndSteer: React.FC<Props> = ({
       </div>
 
       {/* Main Full-Height Equal-Column Split Grid */}
-      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        <div className="lg:col-span-5 h-full min-h-0 rounded-2xl border border-slate-800/80 bg-[#0A0F1A]/80 p-4 flex flex-col justify-between items-center gap-2">
-          <div className="flex-1 min-h-0 w-full flex items-center justify-center">
-            <div className="w-full max-w-[min(470px,58vh)]">
+      <div className="lg:flex-1 lg:min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-stretch">
+        <div className="lg:col-span-5 lg:h-full lg:min-h-0 rounded-2xl border border-slate-800/80 bg-[#0A0F1A]/80 p-3 sm:p-4 flex flex-col justify-between items-center gap-2.5">
+          <div className="lg:flex-1 lg:min-h-0 w-full flex items-center justify-center">
+            <div className="w-full max-w-[330px] sm:max-w-[420px] lg:max-w-[min(470px,58vh)]">
               <ChessStage
                 baseFen={puzzle.fen}
                 movesUci={boardMovesUci}
@@ -276,37 +276,39 @@ export const Scene5PlayAndSteer: React.FC<Props> = ({
         </div>
 
         {/* RIGHT: Mode Switcher + Full-Height Layer 13 Dial OR Playable Arcade */}
-        <div className="lg:col-span-7 h-full min-h-0 flex flex-col gap-3">
+        <div className="lg:col-span-7 lg:h-full lg:min-h-0 flex flex-col gap-3">
           <div className="shrink-0 grid grid-cols-2 gap-2 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
             <button
               onClick={() => setTab("steer")}
-              className={`inline-flex items-center justify-center gap-2 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer ${
                 tab === "steer"
                   ? "bg-teal-400 text-slate-950 shadow-md"
                   : "text-slate-300 hover:text-white hover:bg-slate-800/70"
               }`}
             >
-              <Sliders className="w-4 h-4" />
-              Steer Layer 13 Dial
+              <Sliders className="w-4 h-4 shrink-0" />
+              <span className="sm:hidden">Steer L13 Dial</span>
+              <span className="hidden sm:inline">Steer Layer 13 Dial</span>
             </button>
             <button
               onClick={() => {
                 onPauseMovie();
                 setTab("play");
               }}
-              className={`inline-flex items-center justify-center gap-2 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer ${
                 tab === "play"
                   ? "bg-teal-400 text-slate-950 shadow-md"
                   : "text-teal-300 hover:bg-teal-500/15"
               }`}
             >
-              <Gamepad2 className="w-4 h-4" />
-              Play Puzzles Yourself ({solvedInArcade}/8)
+              <Gamepad2 className="w-4 h-4 shrink-0" />
+              <span className="sm:hidden">Play ({solvedInArcade}/8)</span>
+              <span className="hidden sm:inline">Play Puzzles Yourself ({solvedInArcade}/8)</span>
             </button>
           </div>
 
           {tab === "play" ? (
-            <div className="flex-1 min-h-0 flex flex-col justify-between rounded-2xl border border-teal-500/35 bg-[#0D1320]/95 p-5 gap-4 shadow-2xl">
+            <div className="lg:flex-1 lg:min-h-0 flex flex-col justify-between rounded-2xl border border-teal-500/35 bg-[#0D1320]/95 p-4 sm:p-5 gap-4 shadow-2xl">
               <div className="grid grid-cols-3 gap-2.5 text-center font-mono-code">
                 <div className="rounded-xl bg-teal-500/10 border border-teal-400/35 p-2.5">
                   <div className="text-[10px] text-teal-300 uppercase flex items-center justify-center gap-1">
@@ -375,7 +377,7 @@ export const Scene5PlayAndSteer: React.FC<Props> = ({
               </div>
             </div>
           ) : (
-            <div className="flex-1 min-h-0 flex flex-col justify-between rounded-2xl border border-slate-800 bg-[#0D1320]/95 p-4 gap-3 shadow-2xl">
+            <div className="lg:flex-1 lg:min-h-0 flex flex-col justify-between rounded-2xl border border-slate-800 bg-[#0D1320]/95 p-3.5 sm:p-4 gap-3 shadow-2xl">
               {/* Animated Layer-13 Activation Steering Circuit Schematic */}
               <div className="rounded-xl border border-slate-800/90 bg-[#070B12] px-2.5 py-1.5">
                 <svg viewBox="0 0 540 54" className="w-full h-auto select-none">
@@ -472,7 +474,7 @@ export const Scene5PlayAndSteer: React.FC<Props> = ({
                 </span>
               </div>
 
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 {[
                   {
                     val: -0.5,

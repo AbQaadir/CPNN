@@ -492,14 +492,30 @@ export const ResidualTower3D: React.FC<Props> = ({
           </div>
         </div>
       ) : (
-        <div ref={mountRef} className={`${heightClass} flex-1 min-h-[260px] w-full select-none overflow-hidden`} />
+        <div ref={mountRef} className={`${heightClass} flex-1 min-h-[200px] sm:min-h-[260px] w-full select-none overflow-hidden`} />
       )}
 
-      <div className="shrink-0 px-4 py-2 border-t border-slate-800/80 bg-[#0A0F1A]/90 flex flex-wrap items-center justify-between gap-2 text-xs font-mono-code">
+      {/* Compact inline legend on mobile so it never covers the 3D tower */}
+      <div className="sm:hidden shrink-0 px-3 py-1.5 border-t border-slate-800/60 bg-[#070B12]/90 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono-code">
+        <span className="inline-flex items-center gap-1 text-rose-200">
+          <span className="w-2 h-2 rounded-full bg-rose-400" />
+          {simpleMode ? "Safety Veto" : "Override"}
+        </span>
+        <span className="inline-flex items-center gap-1 text-teal-200">
+          <span className="w-2 h-2 rounded-full bg-teal-400" />
+          {simpleMode ? "Found Mate" : "Solved"}
+        </span>
+        <span className="inline-flex items-center gap-1 text-slate-400">
+          <span className="w-2 h-2 rounded-full bg-slate-500" />
+          {simpleMode ? "Reading" : "Early"}
+        </span>
+      </div>
+
+      <div className="shrink-0 px-3.5 sm:px-4 py-2 border-t border-slate-800/80 bg-[#0A0F1A]/90 flex flex-wrap items-center justify-between gap-2 text-xs font-mono-code">
         <span className="text-slate-300">
           {simpleMode ? "Peeking into" : "Scanner at"}{" "}
           <strong className="text-white">{floorName}</strong>{" "}
-          <span className="text-slate-500">· Click any floor</span>
+          <span className="text-slate-500 hidden sm:inline">· Click any floor</span>
         </span>
         <span className={cpVal < -10 ? "text-teal-300" : "text-amber-300"}>
           {simpleMode
@@ -510,8 +526,8 @@ export const ResidualTower3D: React.FC<Props> = ({
         </span>
       </div>
 
-      {/* Compact color-coded legend */}
-      <div className="pointer-events-none absolute top-11 right-3 flex flex-col gap-1 text-[10px] font-mono-code bg-[#070B12]/80 backdrop-blur-sm px-2.5 py-1.5 rounded-lg border border-slate-800/80">
+      {/* Compact color-coded legend (floating overlay on tablet/desktop only) */}
+      <div className="pointer-events-none hidden sm:flex absolute top-11 right-3 flex-col gap-1 text-[10px] font-mono-code bg-[#070B12]/80 backdrop-blur-sm px-2.5 py-1.5 rounded-lg border border-slate-800/80">
         <div className="flex items-center gap-1.5">
           <span className="w-2 h-2 rounded-full bg-rose-400" />
           <span className="text-rose-200">{simpleMode ? "Top Floors: Safety Veto" : "L13–Final: Override"}</span>

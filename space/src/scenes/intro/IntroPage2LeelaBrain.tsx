@@ -50,7 +50,7 @@ export const IntroPage2LeelaBrain: React.FC<Props> = ({ cueProgress, isPlaying }
   const outputsLit = flow > 0.78 || activeStage === 3;
 
   return (
-    <div className="w-full h-full flex-1 min-h-0 flex flex-col gap-3 animate-fade-in">
+    <div className="w-full lg:h-full lg:flex-1 lg:min-h-0 flex flex-col gap-3 pb-3 lg:pb-0 animate-fade-in">
       {/* Slim Top-Level Scene Header */}
       <div className="shrink-0 flex flex-wrap items-end justify-between gap-2">
         <div>
@@ -70,9 +70,13 @@ export const IntroPage2LeelaBrain: React.FC<Props> = ({ cueProgress, isPlaying }
       </div>
 
       {/* Full-Viewport Neural Forward Pass Pipeline */}
-      <div className="flex-1 min-h-0 flex flex-col rounded-2xl border border-teal-400/40 bg-[#0B101C]/95 p-4 shadow-[0_0_45px_rgba(0,229,184,0.14)] gap-3">
-        <div className="flex-1 min-h-0 rounded-xl bg-[#060911] border border-slate-800/80 p-3 flex items-center justify-center">
-          <svg viewBox="0 0 920 264" preserveAspectRatio="xMidYMid meet" className="w-full h-full select-none">
+      <div className="lg:flex-1 lg:min-h-0 flex flex-col rounded-2xl border border-teal-400/40 bg-[#0B101C]/95 p-3 sm:p-4 shadow-[0_0_45px_rgba(0,229,184,0.14)] gap-3">
+        <div className="lg:flex-1 lg:min-h-0 rounded-xl bg-[#060911] border border-slate-800/80 p-2.5 sm:p-3 overflow-x-auto lg:overflow-hidden flex items-center justify-start sm:justify-center">
+          <svg
+            viewBox="0 0 920 264"
+            preserveAspectRatio="xMidYMid meet"
+            className="min-w-[640px] sm:min-w-0 w-full h-[215px] sm:h-[265px] lg:h-full select-none shrink-0"
+          >
             <defs>
               <linearGradient id="brain-conduit" x1="0" y1="0" x2="1" y2="0">
                 <stop offset="0%" stopColor="#38BDF8" />
@@ -262,9 +266,12 @@ export const IntroPage2LeelaBrain: React.FC<Props> = ({ cueProgress, isPlaying }
             </text>
           </svg>
         </div>
+        <div className="sm:hidden text-center text-[10px] font-mono-code text-slate-500 -mt-1.5">
+          ← Swipe diagram horizontally to trace all 15 layers →
+        </div>
 
         {/* 4 Interactive Clickable Stage Selector Buttons */}
-        <div className="shrink-0 grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+        <div className="shrink-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5">
           {STAGES.map((st) => {
             const Icon = st.icon;
             const isAct = st.id === activeStage;

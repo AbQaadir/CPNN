@@ -184,7 +184,7 @@ export const Scene2ThreeMysteries: React.FC<Props> = ({
   };
 
   return (
-    <div className="w-full h-full flex-1 min-h-0 flex flex-col gap-3 animate-fade-in">
+    <div className="w-full lg:h-full lg:flex-1 lg:min-h-0 flex flex-col gap-3 pb-3 lg:pb-0 animate-fade-in">
       {/* Header + Watch/Play Mode Toggle */}
       <div className="shrink-0 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
         <div>
@@ -219,10 +219,10 @@ export const Scene2ThreeMysteries: React.FC<Props> = ({
       </div>
 
       {/* Main Full-Height Equal-Column Stage */}
-      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <div className="lg:flex-1 lg:min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-stretch">
         {/* LEFT: Full-Height Chessboard Container */}
-        <div className="lg:col-span-6 h-full min-h-0 flex flex-col items-center justify-center rounded-2xl border border-slate-800/80 bg-[#0A0F1A]/80 p-4">
-          <div className="w-full max-w-[min(520px,62vh)]">
+        <div className="lg:col-span-6 lg:h-full lg:min-h-0 flex flex-col items-center justify-center rounded-2xl border border-slate-800/80 bg-[#0A0F1A]/80 p-3 sm:p-4">
+          <div className="w-full max-w-[340px] sm:max-w-[440px] lg:max-w-[min(520px,62vh)]">
             <ChessStage
               baseFen={puzzle.fen}
               movesUci={activeMovesUci}
@@ -250,7 +250,7 @@ export const Scene2ThreeMysteries: React.FC<Props> = ({
         </div>
 
         {/* RIGHT: 3 Example Tabs + Full-Height Interactive Watch/Play Panel */}
-        <div className="lg:col-span-6 h-full min-h-0 flex flex-col gap-3">
+        <div className="lg:col-span-6 lg:h-full lg:min-h-0 flex flex-col gap-3">
           {/* 3 Real Diverse Example Selector Cards */}
           <div className="shrink-0 grid grid-cols-3 gap-2.5">
             {examples.map((ex, idx) => {

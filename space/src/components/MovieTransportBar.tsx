@@ -66,7 +66,7 @@ export const MovieTransportBar: React.FC<Props> = ({
   const isFinished = durationSec > 0 && currentTimeSec >= durationSec - 0.15 && !isPlaying;
 
   return (
-    <div className="shrink-0 z-40 w-full backdrop-blur-xl bg-[#070B12]/96 border-t border-slate-800/90 shadow-[0_-12px_40px_rgba(0,0,0,0.65)]">
+    <div className="shrink-0 z-40 w-full pb-[env(safe-area-inset-bottom)] backdrop-blur-xl bg-[#070B12]/96 border-t border-slate-800/90 shadow-[0_-12px_40px_rgba(0,0,0,0.65)]">
       {/* Optional Synchronized Cinema Caption Strip (OFF by default — toggle via CC button!) */}
       {showCaptions && captionText && (
         <div
@@ -82,7 +82,7 @@ export const MovieTransportBar: React.FC<Props> = ({
       {/* Docked Transport & Scrubber Controls */}
       <div>
         {/* Full-Width Interactive Audio Scrubber Track */}
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 pt-2">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-6 pt-2">
           <input
             type="range"
             min={0}
@@ -102,13 +102,13 @@ export const MovieTransportBar: React.FC<Props> = ({
           />
         </div>
 
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-3">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-2 sm:gap-3">
           {/* Left: Playback Controls + Timecode */}
           <div className="flex items-center gap-1.5 shrink-0">
             <button
               onClick={onPrev}
               disabled={currentScene === 0}
-              className="p-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 disabled:opacity-30 transition cursor-pointer"
+              className="inline-flex items-center justify-center min-h-[36px] min-w-[36px] sm:min-h-0 sm:min-w-0 p-2 sm:p-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 disabled:opacity-30 transition cursor-pointer"
               title="Previous scene (←)"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -117,7 +117,7 @@ export const MovieTransportBar: React.FC<Props> = ({
             {isFinished ? (
               <button
                 onClick={onReplay}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-semibold text-xs shadow-lg shadow-teal-500/25 transition cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[36px] sm:min-h-0 px-3 sm:px-3.5 py-1.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-semibold text-xs shadow-lg shadow-teal-500/25 transition cursor-pointer"
                 title="Replay narrated movie from Scene 1"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -126,7 +126,7 @@ export const MovieTransportBar: React.FC<Props> = ({
             ) : (
               <button
                 onClick={onTogglePlay}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl font-semibold text-xs transition cursor-pointer ${
+                className={`inline-flex items-center justify-center gap-1.5 min-h-[36px] min-w-[40px] sm:min-h-0 sm:min-w-0 px-3 sm:px-3.5 py-1.5 rounded-xl font-semibold text-xs transition cursor-pointer ${
                   isPlaying
                     ? "bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 border border-amber-400/40"
                     : "bg-teal-500 hover:bg-teal-400 text-slate-950 shadow-lg shadow-teal-500/25"
@@ -141,7 +141,7 @@ export const MovieTransportBar: React.FC<Props> = ({
             <button
               onClick={onNext}
               disabled={currentScene >= chapters.length - 1}
-              className="p-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 disabled:opacity-30 transition cursor-pointer"
+              className="inline-flex items-center justify-center min-h-[36px] min-w-[36px] sm:min-h-0 sm:min-w-0 p-2 sm:p-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 disabled:opacity-30 transition cursor-pointer"
               title="Next scene (→)"
             >
               <ChevronRight className="w-4 h-4" />
@@ -153,7 +153,7 @@ export const MovieTransportBar: React.FC<Props> = ({
           </div>
 
           {/* Center: 10 Flat Clickable Main Scene Chapters with Exact Audio Progress */}
-          <div className="flex-1 min-w-0 flex items-center gap-1.5 overflow-hidden">
+          <div className="flex-1 min-w-0 flex items-center gap-1 sm:gap-1.5 overflow-hidden">
             {chapters.map((ch, idx) => {
               const span = Math.max(0.1, ch.endSec - ch.startSec);
               const pct =
@@ -167,7 +167,7 @@ export const MovieTransportBar: React.FC<Props> = ({
                 <button
                   key={ch.id}
                   onClick={() => onSelectScene(idx)}
-                  className="flex-1 group flex flex-col gap-1 py-0.5 text-left cursor-pointer min-w-0"
+                  className="flex-1 group flex flex-col gap-1 py-2.5 md:py-0.5 text-left cursor-pointer min-w-0"
                   title={`Jump to Scene ${idx + 1}: ${ch.fullTitle} (${fmtTime(ch.startSec)})`}
                 >
                   <div className="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
@@ -204,7 +204,7 @@ export const MovieTransportBar: React.FC<Props> = ({
               onClick={onToggleCaptions}
               aria-pressed={showCaptions}
               aria-label={showCaptions ? "Turn captions off" : "Turn captions on"}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs border transition cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-1.5 min-h-[36px] min-w-[36px] sm:min-h-0 sm:min-w-0 px-2.5 py-1.5 rounded-xl text-xs border transition cursor-pointer ${
                 showCaptions
                   ? "bg-teal-500/15 border-teal-400/50 text-teal-200"
                   : "bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200"
@@ -217,7 +217,7 @@ export const MovieTransportBar: React.FC<Props> = ({
 
             <button
               onClick={onToggleMute}
-              className={`inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-xs border transition cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-2 min-h-[36px] min-w-[36px] sm:min-h-0 sm:min-w-0 px-2.5 py-1.5 rounded-xl text-xs border transition cursor-pointer ${
                 !muted
                   ? "bg-teal-500/15 border-teal-400/50 text-teal-200"
                   : "bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200"

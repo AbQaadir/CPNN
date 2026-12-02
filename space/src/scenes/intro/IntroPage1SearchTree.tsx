@@ -92,7 +92,7 @@ export const IntroPage1SearchTree: React.FC<Props> = ({ cueProgress, isPlaying }
   const activeInfo = CANDIDATES[activeBranch] ?? CANDIDATES[1];
 
   return (
-    <div className="w-full h-full flex-1 min-h-0 flex flex-col gap-3 animate-fade-in">
+    <div className="w-full lg:h-full lg:flex-1 lg:min-h-0 flex flex-col gap-3 pb-3 lg:pb-0 animate-fade-in">
       {/* Slim Top-Level Scene Header */}
       <div className="shrink-0 flex flex-wrap items-end justify-between gap-2">
         <div>
@@ -104,7 +104,7 @@ export const IntroPage1SearchTree: React.FC<Props> = ({ cueProgress, isPlaying }
           </h2>
         </div>
 
-        <div className="flex items-center gap-2 font-mono-code text-xs">
+        <div className="flex flex-wrap items-center gap-2 font-mono-code text-xs">
           <span className="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 tabular-nums">
             Depth: <strong className="text-amber-300">Ply {depthPly}</strong>
           </span>
@@ -115,9 +115,13 @@ export const IntroPage1SearchTree: React.FC<Props> = ({ cueProgress, isPlaying }
       </div>
 
       {/* Full-Viewport Animated Brute-Force Search Tree Stage */}
-      <div className="flex-1 min-h-0 flex flex-col rounded-2xl border border-amber-400/35 bg-[#0B101C]/95 p-4 shadow-[0_0_45px_rgba(245,158,11,0.12)] gap-3">
-        <div className="flex-1 min-h-0 rounded-xl bg-[#060911] border border-slate-800/80 p-3 flex items-center justify-center">
-          <svg viewBox="0 0 880 282" preserveAspectRatio="xMidYMid meet" className="w-full h-full select-none">
+      <div className="lg:flex-1 lg:min-h-0 flex flex-col rounded-2xl border border-amber-400/35 bg-[#0B101C]/95 p-3 sm:p-4 shadow-[0_0_45px_rgba(245,158,11,0.12)] gap-3">
+        <div className="lg:flex-1 lg:min-h-0 rounded-xl bg-[#060911] border border-slate-800/80 p-2.5 sm:p-3 overflow-x-auto lg:overflow-hidden flex items-center justify-start sm:justify-center">
+          <svg
+            viewBox="0 0 880 282"
+            preserveAspectRatio="xMidYMid meet"
+            className="min-w-[600px] sm:min-w-0 w-full h-[225px] sm:h-[280px] lg:h-full select-none shrink-0"
+          >
             <defs>
               <radialGradient id="search-spark" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stopColor="#FFFBEB" />
@@ -272,6 +276,9 @@ export const IntroPage1SearchTree: React.FC<Props> = ({ cueProgress, isPlaying }
             </text>
           </svg>
         </div>
+        <div className="sm:hidden text-center text-[10px] font-mono-code text-slate-500 -mt-1.5">
+          ← Swipe diagram horizontally to inspect branches →
+        </div>
 
         {/* Interactive Branch Selector & Live Readout Footer */}
         <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 text-xs px-1">
@@ -281,7 +288,7 @@ export const IntroPage1SearchTree: React.FC<Props> = ({ cueProgress, isPlaying }
               <strong className="font-mono-code text-amber-300">{activeInfo.move}:</strong> {activeInfo.desc}
             </span>
           </div>
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             {CANDIDATES.map((c) => (
               <button
                 key={c.id}

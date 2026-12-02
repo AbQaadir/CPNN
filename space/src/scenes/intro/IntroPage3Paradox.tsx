@@ -49,7 +49,7 @@ export const IntroPage3Paradox: React.FC<Props> = ({
   const emphasizeCrack = !isPlaying || cueProgress > 0.32;
 
   return (
-    <div className="w-full h-full flex-1 min-h-0 flex flex-col gap-3 animate-fade-in">
+    <div className="w-full lg:h-full lg:flex-1 lg:min-h-0 flex flex-col gap-3 pb-3 lg:pb-0 animate-fade-in">
       {/* Slim Top-Level Scene Header */}
       <div className="shrink-0 flex flex-wrap items-end justify-between gap-2">
         <div>
@@ -67,12 +67,12 @@ export const IntroPage3Paradox: React.FC<Props> = ({
       </div>
 
       {/* Equal-Height Full-Viewport 2-Column Visual Split */}
-      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+      <div className="lg:flex-1 lg:min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-stretch">
         {/* LEFT (6 cols): Hero 88.56% Radial Gauge + Full-Height Elo Ladder */}
-        <div className="lg:col-span-6 h-full rounded-2xl border border-teal-400/45 bg-[#0B101C]/95 p-6 flex flex-col justify-between gap-5 shadow-[0_0_38px_rgba(0,229,184,0.14)]">
-          <div className="flex items-center justify-between text-xs font-mono-code uppercase tracking-wider text-teal-300">
+        <div className="lg:col-span-6 lg:h-full rounded-2xl border border-teal-400/45 bg-[#0B101C]/95 p-4 sm:p-6 flex flex-col justify-between gap-4 sm:gap-5 shadow-[0_0_38px_rgba(0,229,184,0.14)]">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs font-mono-code uppercase tracking-wider text-teal-300">
             <span className="inline-flex items-center gap-2 font-bold">
-              <Award className="w-4 h-4" />
+              <Award className="w-4 h-4 shrink-0" />
               Zero-Search Competence
             </span>
             <span className="text-slate-400 tabular-nums">
@@ -138,15 +138,15 @@ export const IntroPage3Paradox: React.FC<Props> = ({
 
         {/* RIGHT (6 cols): Large Live Teaser Chessboard Showcasing the Refused Sacrifice */}
         <div
-          className={`lg:col-span-6 h-full rounded-2xl border p-6 flex flex-col justify-between gap-4 transition-all duration-500 ${
+          className={`lg:col-span-6 lg:h-full rounded-2xl border p-4 sm:p-6 flex flex-col justify-between gap-4 transition-all duration-500 ${
             emphasizeCrack
               ? "border-rose-400/60 bg-gradient-to-br from-rose-950/35 via-[#0B101C] to-amber-950/25 shadow-[0_0_40px_rgba(244,63,94,0.18)]"
               : "border-slate-800 bg-[#0B101C]/90 opacity-85"
           }`}
         >
-          <div className="shrink-0 flex items-center justify-between gap-2">
+          <div className="shrink-0 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
             <span className="inline-flex items-center gap-1.5 text-xs font-mono-code uppercase tracking-wider text-rose-300 font-bold">
-              <AlertTriangle className="w-4 h-4" />
+              <AlertTriangle className="w-4 h-4 shrink-0" />
               Yet It Refuses Forced Checkmate
             </span>
             <span className="text-xs font-mono-code text-slate-400">
@@ -154,9 +154,9 @@ export const IntroPage3Paradox: React.FC<Props> = ({
             </span>
           </div>
 
-          {/* Large Centered Square Chessboard Scaling Cleanly With Viewport Height */}
-          <div className="flex-1 min-h-0 w-full flex items-center justify-center">
-            <div className="h-full max-h-[430px] aspect-square max-w-full">
+          {/* Large Centered Square Chessboard Scaling Cleanly on Mobile AND Desktop */}
+          <div className="lg:flex-1 lg:min-h-0 w-full flex items-center justify-center">
+            <div className="w-full max-w-[330px] sm:max-w-[390px] lg:h-full lg:w-auto lg:max-h-[430px] aspect-square max-w-full">
               <ChessStage
                 baseFen={teaserPuzzle.fen}
                 flipped={teaserPuzzle.turn === "b"}
