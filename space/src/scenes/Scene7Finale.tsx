@@ -248,14 +248,25 @@ export const Scene7Finale: React.FC<Props> = ({
             </button>
 
             <a
+              href="https://huggingface.co/Qaadir/CPNN-steering-vectors"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-slate-900/75 hover:bg-slate-800 border border-indigo-400/45 text-indigo-200 font-semibold text-xs sm:text-sm transition"
+              title="Load all 64 FP32 Leela T82 concept steering vectors, 50 random controls, norms & steering_config.json (model.safetensors)"
+            >
+              <Cpu className="w-4 h-4 text-indigo-300" />
+              Model (HF)
+            </a>
+
+            <a
               href="https://huggingface.co/datasets/Qaadir/CPNN-repro-artifacts"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-slate-900/75 hover:bg-slate-800 border border-sky-500/40 text-sky-200 font-semibold text-xs sm:text-sm transition"
-              title="Download all 103.69M Strict-FP32 Modal sweep outcomes, 64 FP32 steering vectors & audits (Zero-Pickle Parquet/Safetensors)"
+              title="Download all 103.69M Strict-FP32 Modal sweep outcomes, 10k Stockfish 8 deltas & audits (Zero-Pickle Parquet/Safetensors)"
             >
               <Database className="w-4 h-4 text-sky-300" />
-              Modal Dataset (HF)
+              Dataset (HF)
             </a>
 
             <a

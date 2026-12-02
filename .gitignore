@@ -51,3 +51,4 @@ space/dist/
 space/*.tsbuildinfo
 dist_hf_space/
 dist_hf_dataset/
+dist_hf_model/

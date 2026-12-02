@@ -88,6 +88,7 @@ configs:
 > **NeurIPS 2026 × ML Intern Repro Hackathon** · **Paper:** *The Algorithm Is Not the Behavior: Learned Priors Override Look-Ahead in a Chess-Playing Neural Network* (Sandmann, Lapuschkin, Samek — [`arXiv:2508.21380v5`](https://arxiv.org/abs/2508.21380))  
 > **Verdict:** **`VERIFIED`** · **Precision:** Strict IEEE-754 FP32 (`allow_tf32=False`) · **Compute:** `8 × NVIDIA L40S` on Modal (`15.771` GPU-hr, `$35.77` metered / `$0.00` billed)  
 > **Interactive 10-Scene Film & Explorer Space:** https://huggingface.co/spaces/Qaadir/CPNN  
+> **Dedicated Steering Vectors Model Repo (`model.safetensors`):** https://huggingface.co/Qaadir/CPNN-steering-vectors  
 > **Full Source Repository (`v1.1.0`):** https://github.com/AbQaadir/CPNN
 
 This dataset publishes the **complete, lossless, zero-pickle** archive of every primary output and intermediate provenance artifact from our independent `103.68M`-evaluation Modal cloud and Stockfish 8 reproduction, so any judge or researcher can audit every statistic, MCCV split, random control, steering vector, transfer puzzle, and Stockfish 8 concept delta without re-running `15.8` GPU-hours of inference.
