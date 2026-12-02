@@ -31,6 +31,8 @@ app_file: app/index.html
 pinned: false
 license: mit
 short_description: 10-scene narrated chess film & Leela steering reproduction
+datasets:
+  - Qaadir/CPNN-repro-artifacts
 ---
 
 # ♟️ CPNN — Interactive Reproduction of *"The Algorithm Is Not the Behavior"*
@@ -51,6 +53,7 @@ short_description: 10-scene narrated chess film & Leela steering reproduction
 - **Full Source Code & Cloud Orchestrator:** [`src/cpnn/`](./src/cpnn/), [`scripts/`](./scripts/), [`modal_app.py`](./modal_app.py), [`reproduce.sh`](./reproduce.sh), [`tests/`](./tests/)
 - **Pinned Environment:** [`pyproject.toml`](./pyproject.toml), [`uv.lock`](./uv.lock), [`.python-version`](./.python-version)
 - **Figures, Metrics & Sanitized Logs:** [`outputs/`](./outputs/), [`logs/`](./logs/)
+- **Raw Strict-FP32 Modal Artifacts Dataset (Zero-Pickle Parquet & Safetensors — `103.69M` evals + `64` FP32 vectors):** https://huggingface.co/datasets/Qaadir/CPNN-repro-artifacts
 - **Public Sanitized Agent Workflow Trace:** [`trace/agent_workflow_trace.md`](./trace/agent_workflow_trace.md)
 - **GitHub Repository (`v1.1.0`):** https://github.com/AbQaadir/CPNN
 """
