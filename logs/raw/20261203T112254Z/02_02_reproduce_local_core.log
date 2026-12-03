@@ -1,0 +1,104 @@
+W1203 16:53:01.042000 38302 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+=== Running Phase 2B/3 Local Core Reproduction (mode=smoke, device=cpu) ===
+Using device: cpu
+Loaded lc0-original.onnx on cpu in 0.4s
+Pre-parsing 100 general puzzles into PuzzleBoardCache...
+Built PuzzleBoardCache (100 puzzles) in 0.1s
+
+=== [1/5] Bit-for-Bit BoardCache Parity Gate ===
+/Users/<redacted>/Desktop/dev/CPNN/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /Users/<redacted>/work/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:381.)
+  x = x[pos_axes_slices]
+{
+  "n_puzzles": 100,
+  "unsteered_pv_fm_exact_match": true,
+  "steered_pv_fm_exact_match": true,
+  "max_entropy_abs_diff": 0.0,
+  "naive_base_sec": 1.56,
+  "cached_base_sec": 1.57,
+  "naive_steer_sec": 1.45,
+  "cached_steer_sec": 1.46,
+  "speedup_factor": 0.99
+}
+
+=== [2/5] Unsteered Baseline (100 puzzles) ===
+  [cached] outputs/steering/baseline_smoke.pkl
+  Unsteered baseline PV solve rate: 92.00% (92/100) in 0.0s
+
+=== [3/5] Recomputing Layer 13 threats_opponent_ph Gradient & Mean Norm from Raw CCRL ===
+  [cached] outputs/steering/gradient_L13_smoke.pkl & outputs/steering/norms_L13_smoke.pkl
+{
+  "concept": "threats_opponent_ph",
+  "layer": "13",
+  "recomputed_vector_l2_norm": 0.0004832296690437943,
+  "recomputed_layer_mean_norm": 3.420703288167715,
+  "elapsed_sec": 0.0,
+  "posthoc_audit_cosine_vs_author_ref": 0.905115,
+  "posthoc_audit_norm_rel_err_vs_author_ref": 0.034818
+}
+
+=== [4/5] Separate Forgotten Transfer Evaluation (8,595 Clean Puzzles, α = -0.5) ===
+  [cached] outputs/steering/transfer_L13_smoke.pkl
+{
+  "n_heldout_puzzles": 100,
+  "n_unsteered_solved": 0,
+  "n_unsteered_forgotten": 100,
+  "n_recovered": 70,
+  "recovery_rate_pct": 70.0,
+  "recovery_rate_after_bonus_fen_dedup_pct": 70.0,
+  "paper_target_pct": 71.7,
+  "elapsed_sec": 0.0
+}
+
+=== [5/5] Layer 13 threats_opponent_ph 12-Strength Sweep (100 puzzles) ===
+  L13 α=-0.50 -> 94.00% (94/100) [cached]
+  L13 α=+0.50 -> 72.00% (72/100) [cached]
+
+Layer 13 MCCV & Fixed α=-0.5 Summary:
+{
+  "strength_rates_pct": {
+    "-0.5": 94.0,
+    "0.5": 72.0
+  },
+  "mccv_200_seed0_mean_pct": 94.11,
+  "mccv_200_seed0_sd_pct": 2.416,
+  "most_selected_strength": -0.5,
+  "paper_target_mccv": "92.43 +/- 0.25%",
+  "multi_seed_robustness": [
+    {
+      "seed": 0,
+      "heldout_mean_pct": 94.11,
+      "heldout_sd_pct": 2.416,
+      "most_selected_strength": -0.5
+    },
+    {
+      "seed": 1,
+      "heldout_mean_pct": 93.9,
+      "heldout_sd_pct": 2.2573,
+      "most_selected_strength": -0.5
+    },
+    {
+      "seed": 2,
+      "heldout_mean_pct": 94.2,
+      "heldout_sd_pct": 2.3554,
+      "most_selected_strength": -0.5
+    },
+    {
+      "seed": 3,
+      "heldout_mean_pct": 93.88,
+      "heldout_sd_pct": 2.3693,
+      "most_selected_strength": -0.5
+    },
+    {
+      "seed": 4,
+      "heldout_mean_pct": 93.78,
+      "heldout_sd_pct": 2.4292,
+      "most_selected_strength": -0.5
+    }
+  ],
+  "fixed_alpha_minus05_all_pct": 94.0,
+  "fixed_alpha_minus05_gained": 3,
+  "fixed_alpha_minus05_regressed": 1,
+  "sweep_elapsed_sec": 0.02
+}
+
+Saved metrics -> outputs/local_core_metrics_smoke.json

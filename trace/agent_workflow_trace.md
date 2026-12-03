@@ -80,3 +80,18 @@ Executed the full `10,368`-condition reproduction (`16` layers × `(4 safety con
 4. **Complete Zero-Pickle Modal Cloud Artifacts Dataset (`scripts/08_publish_hf_dataset.py` → `Qaadir/CPNN-repro-artifacts`) & Dedicated Model Repo (`scripts/09_publish_hf_model.py` → `Qaadir/CPNN-steering-vectors`):**
    - Synced all remaining Modal-only artifacts (`layer_mean_norms_16_n10000.pkl`, Modal L40S `baseline.pkl`) from `cpnn-repro-vol`, verified `100.00%` CPU ↔ L40S baseline parity, and published the complete lossless, zero-pickle dataset archive to `https://huggingface.co/datasets/Qaadir/CPNN-repro-artifacts` (`modal_sweep_10369x10000.parquet`, `condition_summary.parquet`, `gradient_vectors_64.safetensors`, `random_unit_vectors_50.safetensors`, `layer_mean_norms_16_{n100,n10000}.json`, `baseline_10k_metrics.parquet`, `forgotten_transfer_8595.parquet`, `ccrl_10k_sf8_safety_deltas.parquet`, audits, figures, and `SHA256SUMS.txt`).
    - Published the dedicated MIT-licensed Hugging Face Model repository (`https://huggingface.co/Qaadir/CPNN-steering-vectors`) hosting `model.safetensors` (`64 × 768` FP32 steering vectors), `random_controls_50.safetensors`, `steering_config.json`, both `16`-layer norm tables, and a structured `model-index` Model Card cross-linked natively via HF YAML metadata across Space, Model, and Dataset.
+
+---
+
+### Phase 7 — Hackathon Submission-Compliance Pass (2026-12-03)
+1. **Single end-to-end driver (`reproduce.sh`):**
+   - Added `--full` and `--modal-full` modes alongside `--smoke` and `--local-core`; `--full --all-directions` also runs the local 16-layer × 4-concept × 50-random sweep.
+   - Every step streams complete stdout+stderr into `logs/raw/<UTC-run-id>/`, writes a `MANIFEST.md` with command/status/log links, and writes `FAILURES.md` if a step fails.
+2. **Logs & trace:**
+   - Added `logs/raw/README.md` and `logs/raw/archived-full-run/` containing the authoritative full-run stdout, Modal calibration, 35-shard sweep telemetry, gradient audit, and billing receipt.
+   - Added `trace/README.md` and `traces/` (in the artifacts dataset) so the agent trace is published on the Hub, not only in the Space.
+3. **Submission checklist:**
+   - Added a requirement-by-requirement checklist to the Space README, root `README.md`, and the `VERDICT.md` generator/template.
+4. **Validation & publication:**
+   - `pytest -q`: **`8 passed`**; `./reproduce.sh --smoke`: **all steps PASS**; Space hygiene audit: **`0` personal paths, `0` secret tokens, `0` forbidden binaries**.
+   - Published the updated Space to `Qaadir/CPNN` and the updated artifact/trace dataset to `Qaadir/CPNN-repro-artifacts`.

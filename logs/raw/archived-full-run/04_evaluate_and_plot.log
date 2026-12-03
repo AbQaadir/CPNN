@@ -1,0 +1,5 @@
+W1201 17:44:24.113000 40709 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Rendered Figure 6 -> outputs/figure6_full_reproduced.png
+Rendered Layer 13 diagnostic -> outputs/layer13_diagnostics.png
+Saved full metrics -> outputs/full_repro_metrics.json
+Wrote VERDICT.md

@@ -12,6 +12,8 @@ Reproduce the NeurIPS 2026 × ML Intern Repro Hackathon claim for **"The Algorit
 - Add package: `uv add <pkg>` (dev: `uv add --dev <pkg>`)
 - Run smoke test end-to-end: `./reproduce.sh --smoke`
 - Run local core reproduction: `./reproduce.sh --local-core`
+- Run full local claim with raw logs: `./reproduce.sh --full`
+- Run full Strict-FP32 Modal sweep end-to-end: `./reproduce.sh --modal-full --max-budget-usd 35`
 - Run test suite: `uv run pytest -v`
 
 ## Repository Layout

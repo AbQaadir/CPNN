@@ -341,6 +341,17 @@ Executed on **8× NVIDIA L40S (`48 GB`)** on Modal in **100% Strict IEEE-754 FP3
 **Paper:** *The Algorithm Is Not the Behavior: Learned Priors Override Look-Ahead in a Chess-Playing Neural Network* (Sandmann, Lapuschkin, Samek — NeurIPS 2026 Oral)  
 **Hardware:** {hw_line}
 
+## Submission Checklist
+
+| Requirement | Artifact |
+| :--- | :--- |
+| **Code — one script start-to-finish** | `reproduce.sh` (`--smoke`, `--local-core`, `--full`, `--modal-full`) |
+| **Environment** | `pyproject.toml`, `uv.lock`, `.python-version` |
+| **Results — paper vs reproduced** | Section 1 below |
+| **Logs — full output of every run** | `logs/raw/` (`MANIFEST.md`, `FAILURES.md`, per-step logs) |
+| **Verdict** | This file |
+| **Agent trace** | `trace/agent_workflow_trace.md`, `trace/README.md` |
+
 ---
 
 ## 1. Side-by-Side Verification Matrix (Zero Shortcuts)

@@ -1,0 +1,85 @@
+W1201 12:02:12.034000 28956 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+<REPO_ROOT>/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:381.)
+  x = x[pos_axes_slices]
+=== [1/5] Downloading minimal Figshare + CCRL assets ===
+  [cached] data/lc0-original.onnx (378.7 MB)
+  [cached] data/puzzles.csv (4.7 MB)
+  [cached] data/forgotten_puzzles_without_corruptions.pkl (5.4 MB)
+  [cached] data/puzzle_histories.csv (15.6 MB)
+  [cached] data/puzzle_results.csv (6.7 MB)
+  [cached] data/concept_deltas.pkl (167.1 MB)
+  [cached] data/concept_deltas_raw.pkl (296.6 MB)
+  [cached] data/ccrl-pgn.tar.bz2 (564.9 MB)
+  [cached] data/author_ref/steering.tar.gz (49.6 MB)
+  [cached] data/cclr/train (250 PGN files)
+  [cached] data/author_ref/steering (author audit reference)
+Logged 9 asset checksums -> logs/asset_checksums.json
+
+=== [2/5] Running Apple Silicon device / MPS diagnostic ===
+Using device: cpu
+Using device: mps
+{
+  "torch_version": "2.15.0",
+  "cuda_available": false,
+  "mps_available": true,
+  "selected_local_device": "cpu",
+  "cpu_policy_finite": true,
+  "cpu_wdl_finite": true,
+  "mps_policy_has_nan": false,
+  "mps_wdl_has_nan": false
+}
+
+=== [3/5] Running 53-puzzle exclusion & FEN leakage audit ===
+{
+  "n_general": 10000,
+  "n_forgotten_raw": 8648,
+  "n_puzzle_id_overlap": 53,
+  "n_heldout_clean": 8595,
+  "n_missing_pgn_histories": 0,
+  "matches_paper_53_and_8595": true,
+  "sample_overlap_ids": [
+    "0BfvT",
+    "0HSFC",
+    "0xDgI",
+    "12MAY",
+    "1MTBd",
+    "1SJ7Q",
+    "1rmae",
+    "2V4SF",
+    "2aKRC",
+    "2dtGc"
+  ],
+  "bonus_fen_overlap_after_id_exclusion": 0,
+  "bonus_fen_overlap_ids": []
+}
+
+=== [4/5] Verifying CCRL alignment & cross-OS os.walk reproducibility audit ===
+  concept_deltas.pkl FEN vs concept_deltas_raw.pkl legal moves: 0/10000 mismatches
+  Sampled 10000 independent 8-ply CCRL boards (sorted os.walk, seed=42) in 19.8s
+
+=== [5/5] Compiling Stockfish 8 ARM64 & independently auditing 200 exact CCRL FENs ===
+  [cached] Stockfish 8 binary: data/stockfish-8-mac/src/stockfish
+W1201 12:02:39.290000 29104 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+W1201 12:02:39.290000 29102 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+W1201 12:02:39.290000 29106 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+W1201 12:02:39.290000 29101 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+W1201 12:02:39.290000 29105 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+W1201 12:02:39.290000 29103 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+W1201 12:02:39.290000 29111 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+W1201 12:02:39.290000 29100 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+W1201 12:02:39.290000 29109 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+W1201 12:02:39.290000 29099 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+{
+  "n_positions_audited": 200,
+  "total_legal_moves_checked": 5553,
+  "total_concept_move_pairs_checked": 521982,
+  "missing_move_keys": 0,
+  "max_abs_diff_all_concepts_cp": 3.552713678800501e-15,
+  "max_abs_diff_safety_concepts_cp": 1.7763568394002505e-15,
+  "mean_abs_diff_safety_concepts_cp": 1.8593686528028013e-18,
+  "passed_1e4_tolerance": true,
+  "elapsed_seconds": 5.85,
+  "stockfish_binary": "data/stockfish-8-mac/src/stockfish"
+}
+
+Phase 1/2A audit complete in 29.3s.

@@ -49,15 +49,26 @@ datasets:
 - **8,595 Clean Forgotten Transfer Recovery (`α = -0.5`):** **`71.39%`** (`n=100` CCRL norm) / **`71.69%`** (`n=10,000` CCRL norm; paper: `71.7%`)
 - **Modal Cloud Compute (8 × NVIDIA L40S, 35 shards):** `15.771` GPU-hr · **`$35.77` metered / `$0.00` billed**
 
+## Submission Checklist (Hackathon Requirements)
+
+| Requirement | Where it is |
+| :--- | :--- |
+| **Code — one script start-to-finish** | [`reproduce.sh`](./reproduce.sh): `--smoke`, `--local-core`, `--full`, `--modal-full` |
+| **Environment** | [`pyproject.toml`](./pyproject.toml), [`uv.lock`](./uv.lock), [`.python-version`](./.python-version) |
+| **Results — paper vs reproduced** | Headline table above and [`VERDICT.md`](./VERDICT.md) |
+| **Logs — full output of every run** | [`logs/raw/`](./logs/raw/) (`MANIFEST.md`, `FAILURES.md`, per-step logs) |
+| **Verdict** | `VERIFIED` — [`VERDICT.md`](./VERDICT.md) |
+| **Agent trace** | [`trace/agent_workflow_trace.md`](./trace/agent_workflow_trace.md) and [`trace/README.md`](./trace/README.md); mirrored in the artifacts dataset |
+
 ## Included Submission Artifacts in This Space
 - **10-Scene Narrated Interactive Film & Playable 2D Chess Lab:** `app/index.html` (`app/data/repro_bundle.json` + synchronized `0.88×` Kokoro-82M voice-over `app/film/narration.m4a` with collapsible `CC` captions, 3D Black & White falling-chess landing studio, 3 move-by-move sacrifice mysteries, 15-floor 3D residual brain scan, 8 playable forgotten puzzles, Layer 13 steering dial, 8,595-puzzle rescue mosaic, and 50-control proof chart)
 - **Explicit Verdict & Verification Matrix:** [`VERDICT.md`](./VERDICT.md)
 - **Full Source Code & Cloud Orchestrator:** [`src/cpnn/`](./src/cpnn/), [`scripts/`](./scripts/), [`modal_app.py`](./modal_app.py), [`reproduce.sh`](./reproduce.sh), [`tests/`](./tests/)
 - **Pinned Environment:** [`pyproject.toml`](./pyproject.toml), [`uv.lock`](./uv.lock), [`.python-version`](./.python-version)
-- **Figures, Metrics & Sanitized Logs:** [`outputs/`](./outputs/), [`logs/`](./logs/)
+- **Figures, Metrics & Full Logs:** [`outputs/`](./outputs/), [`logs/raw/`](./logs/raw/)
 - **Steering Vectors Model Repo (Zero-Pickle Safetensors — `64` FP32 safety vectors, `50` random controls, norms & `steering_config.json`):** https://huggingface.co/Qaadir/CPNN-steering-vectors
 - **Raw Strict-FP32 Modal Artifacts Dataset (Zero-Pickle Parquet & Safetensors — `103.69M` evals + `10k` SF8 deltas):** https://huggingface.co/datasets/Qaadir/CPNN-repro-artifacts
-- **Public Sanitized Agent Workflow Trace:** [`trace/agent_workflow_trace.md`](./trace/agent_workflow_trace.md)
+- **Public Agent Workflow Trace:** [`trace/agent_workflow_trace.md`](./trace/agent_workflow_trace.md) · [`trace/README.md`](./trace/README.md)
 - **GitHub Repository (`v1.1.0`):** https://github.com/AbQaadir/CPNN
 """
 
@@ -89,9 +100,11 @@ REQUIRED_STAGED_FILES = [
     "reproduce.sh",
     "modal_app.py",
     "logs/modal_billing_summary.json",
+    "logs/raw/README.md",
     "outputs/full_repro_metrics.json",
     "outputs/figure6_full_reproduced.png",
     "trace/agent_workflow_trace.md",
+    "trace/README.md",
 ]
 
 
@@ -136,24 +149,19 @@ def stage_space_bundle() -> Path:
         for py_file in sorted((REPO_ROOT / folder).glob("*.py")):
             copy_file(py_file, STAGE_DIR / folder / py_file.name)
 
-    # 5. Sanitized logs/ (top-level + sanitized web/ logs)
-    for log_file in sorted((REPO_ROOT / "logs").glob("*")):
+    # 5. Full logs/ tree (top-level audits, smoke, raw per-step logs, sanitized web logs)
+    for log_file in sorted((REPO_ROOT / "logs").rglob("*")):
         if log_file.is_file() and log_file.suffix.lower() not in FORBIDDEN_EXTS:
-            copy_file(log_file, STAGE_DIR / "logs" / log_file.name)
-    web_logs_dir = REPO_ROOT / "logs" / "web"
-    if web_logs_dir.is_dir():
-        for log_file in sorted(web_logs_dir.glob("*.log")):
-            copy_file(log_file, STAGE_DIR / "logs" / "web" / log_file.name)
+            copy_file(log_file, STAGE_DIR / "logs" / log_file.relative_to(REPO_ROOT / "logs"))
 
     # 6. Results & publication plots under outputs/ (top-level only — excludes steering/*.pkl*)
     for out_file in sorted((REPO_ROOT / "outputs").glob("*")):
         if out_file.is_file() and out_file.suffix.lower() not in FORBIDDEN_EXTS:
             copy_file(out_file, STAGE_DIR / "outputs" / out_file.name)
 
-    # 7. Public sanitized agent trace
-    trace_file = REPO_ROOT / "trace" / "agent_workflow_trace.md"
-    if trace_file.exists():
-        copy_file(trace_file, STAGE_DIR / "trace" / "agent_workflow_trace.md")
+    # 7. Public agent trace (narrative + publishing instructions)
+    for trace_file in sorted((REPO_ROOT / "trace").glob("*.md")):
+        copy_file(trace_file, STAGE_DIR / "trace" / trace_file.name)
 
     return STAGE_DIR
 

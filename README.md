@@ -30,14 +30,25 @@ Zero-shortcut, **100% Strict IEEE FP32** reproduction of **Layer 13 concept stee
 
 ```bash
 uv sync && source .venv/bin/activate
+./reproduce.sh --smoke                            # Fast end-to-end check (~2 min)
+./reproduce.sh --full                             # Full local claim + raw logs + plots + tests
 ./reproduce.sh --local-core                       # Local audits, Stockfish 8 check, baseline & L13
-uv run modal run modal_app.py --mode setup        # Modal CPU image check & Volume bootstrap
-uv run modal run modal_app.py --mode calibrate    # 1x L40S Strict-FP32 parity & cost gate
-uv run modal run modal_app.py --mode gradients    # All 64 safety gradients, 16 norms & 8,595 transfer
-uv run modal run modal_app.py --mode sweep --max-budget-usd 35.0  # 35 shards across 8x L40S
-uv run modal run modal_app.py --mode merge && uv run modal run modal_app.py --mode download
-uv run python scripts/04_evaluate_and_plot.py && uv run pytest -v
+./reproduce.sh --modal-full --max-budget-usd 35   # Full Strict-FP32 8x L40S sweep, then evaluate/test
+uv run pytest -v
 ```
+
+## Hackathon Submission Checklist
+
+| Requirement | Artifact |
+| :--- | :--- |
+| **Code — one script start-to-finish** | `reproduce.sh` (`--smoke`, `--local-core`, `--full`, `--modal-full`) |
+| **Environment** | `pyproject.toml`, `uv.lock`, `.python-version` |
+| **Results — paper vs reproduced** | table above and [`VERDICT.md`](VERDICT.md) |
+| **Logs — full output of every run** | [`logs/raw/`](logs/raw/) with `MANIFEST.md` and `FAILURES.md` |
+| **Verdict** | `VERIFIED` — [`VERDICT.md`](VERDICT.md) |
+| **Agent trace** | [`trace/agent_workflow_trace.md`](trace/agent_workflow_trace.md) and [`trace/README.md`](trace/README.md) |
+
+The public Space mirrors these artifacts: [`Qaadir/CPNN`](https://huggingface.co/spaces/Qaadir/CPNN).
 
 ## Key Findings & Project Layout
 

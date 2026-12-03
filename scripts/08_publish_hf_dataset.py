@@ -112,7 +112,8 @@ This dataset publishes the **complete, lossless, zero-pickle** archive of every 
 | `artifacts/baseline_10k_metrics.parquet` | Apache Parquet (ZSTD) | Per-puzzle Modal L40S unsteered baseline telemetry across all `10,000` puzzles (`puzzle_id`, `fm_correct`, `pv_solved`, `policy_entropy_fp32`) |
 | `artifacts/forgotten_transfer_8595.parquet` | Apache Parquet (ZSTD) | Per-puzzle outcomes on the exact **`8,595`** leakage-free forgotten transfer set (`8,648 − 53` overlaps, `0` FEN leaks): `puzzle_id`, `unsteered_pv`, `steered_pv_l13_alpha_m05_n100` (`6,136 / 8,595 = 71.39%`; `n=10,000` norm yields `6,162 / 8,595 = 71.69%` in `audits/modal_gradients_audit.json`) |
 | `artifacts/ccrl_10k_sf8_safety_deltas.parquet` | Apache Parquet (ZSTD) | All **`10,000`** independently sampled CCRL FENs (`seed=42`) and their per-legal-move freshly computed Stockfish 8 safety concept deltas (`threats_opponent_ph`, `threats_mine_ph`, `king_safety_opponent_ph`, `king_safety_mine_ph`) |
-| `audits/` | JSON + Markdown | `VERDICT.md`, `agent_workflow_trace.md`, `full_repro_metrics.json`, `local_core_metrics.json`, Modal billing receipt/summary, calibration, 35-shard sweep telemetry, gradient cosine audit, Stockfish 8 parity (`3.55e-15 cp`), CCRL alignment, leakage audit, and asset checksums |
+| `audits/` | JSON + Markdown | `VERDICT.md`, agent workflow trace, `full_repro_metrics.json`, `local_core_metrics.json`, Modal billing receipt/summary, calibration, 35-shard sweep telemetry, gradient cosine audit, Stockfish 8 parity (`3.55e-15 cp`), CCRL alignment, leakage audit, and asset checksums |
+| `traces/` | Markdown | Public agent trace (`agent_workflow_trace.md`) plus trace publishing and redaction notes (`README.md`) |
 | `figures/` | PNG + PDF | Reproduced Figure 6 (`figure6_full_reproduced.png/.pdf`) and Layer 13 diagnostics (`layer13_diagnostics.png`) |
 | `SHA256SUMS.txt` | Text | Cryptographic SHA-256 manifest covering every published file |
 
@@ -371,6 +372,8 @@ def export_dataset_bundle() -> tuple[Path, dict[str, Any]]:
     audit_files = [
         (REPO_ROOT / "VERDICT.md", STAGE_DIR / "audits" / "VERDICT.md"),
         (REPO_ROOT / "trace" / "agent_workflow_trace.md", STAGE_DIR / "audits" / "agent_workflow_trace.md"),
+        (REPO_ROOT / "trace" / "agent_workflow_trace.md", STAGE_DIR / "traces" / "agent_workflow_trace.md"),
+        (REPO_ROOT / "trace" / "README.md", STAGE_DIR / "traces" / "README.md"),
         (REPO_ROOT / "outputs" / "full_repro_metrics.json", STAGE_DIR / "audits" / "full_repro_metrics.json"),
         (REPO_ROOT / "outputs" / "local_core_metrics.json", STAGE_DIR / "audits" / "local_core_metrics.json"),
         (REPO_ROOT / "logs" / "modal_billing_receipt.json", STAGE_DIR / "audits" / "modal_billing_receipt.json"),

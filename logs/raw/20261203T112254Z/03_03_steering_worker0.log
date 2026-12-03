@@ -1,0 +1,4 @@
+W1203 16:53:11.071000 38342 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+[Worker 0/2] device=cpu | dirs=['threats_opponent_ph', 'king_safety_mine_ph', 'random_v0'] | layers=['input', '5', '11', '13', '14'] | n_strengths=2 | n_puzzles=100
+Using device: cpu
+[Worker 0] Done: 0 computed, 30 cached in 0.0s (0.0 s/cond)
